@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sage">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Budget App — DigiPilotByWaqas</title>
+<style>
+:root{--radius:14px}
+html[data-theme="sage"]{--bg:#FDFBF7;--card:#FFFFFF;--header:#7A9A7E;--header-text:#FFFFFF;--accent:#D95D4E;--pink:#D9A5A5;--mint:#C8E6D5;--input:#EAF2E6;--text:#1F2937;--muted:#6B7280;--border:#D1D5DB;--yellow:#F2D38A;--soft:#F3F4F6}
+html[data-theme="lavender"]{--bg:#FBFAF7;--card:#FFFFFF;--header:#D8C6E8;--header-text:#3D2C4F;--accent:#B03A5B;--pink:#F2C9C9;--mint:#C8E6D5;--input:#EDE7F3;--text:#2E2A33;--muted:#6B7280;--border:#D1D5DB;--yellow:#F5D98A;--soft:#F3F4F6}
+html[data-theme="classic"]{--bg:#FFFFFF;--card:#FFFFFF;--header:#1F2937;--header-text:#FFFFFF;--accent:#C0392B;--pink:#F5D5D5;--mint:#D5EAD5;--input:#FBF3C8;--text:#111111;--muted:#6B7280;--border:#D1D5DB;--yellow:#FBF3C8;--soft:#F3F4F6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding-bottom:90px}
+header{background:var(--header);color:var(--header-text);padding:18px 16px 14px;position:sticky;top:0;z-index:20}
+header .wrap{max-width:960px;margin:0 auto}
+header h1{font-size:22px;letter-spacing:.5px}
+header p{opacity:.9;font-size:13px}
+.theme-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.theme-dot{border:2px solid rgba(255,255,255,.6);border-radius:20px;padding:4px 12px;font-size:12px;cursor:pointer;background:rgba(255,255,255,.15);color:var(--header-text)}
+.theme-dot.active{background:#fff;color:#1F2937;border-color:#fff;font-weight:700}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.nav-btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:20px;padding:8px 14px;font-size:14px;cursor:pointer}
+.nav-btn.active{background:var(--header);color:var(--header-text);border-color:var(--header);font-weight:700}
+.page{display:none}.page.active{display:block}
+.hero{background:var(--header);color:var(--header-text);border-radius:var(--radius);padding:22px;text-align:center;margin-bottom:14px}
+.hero .label{font-size:12px;letter-spacing:2px;opacity:.9}
+.hero .big{font-size:44px;font-weight:800;line-height:1.1;margin:6px 0}
+.hero .sub{font-size:14px;opacity:.95}
+.hero.over{background:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.card h3{font-size:11px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.card .v{font-size:22px;font-weight:800;margin-top:4px}
+.card .n{font-size:12px;color:var(--muted)}
+.card.pink{background:var(--pink)}.card.mint{background:var(--mint)}.card.yellow{background:var(--yellow)}
+.neg{color:var(--accent)!important;font-weight:700}
+h2{font-size:18px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;font-size:14px}
+th{background:var(--header);color:var(--header-text);text-align:left;padding:10px 8px;font-size:12px}
+td{padding:10px 8px;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:none}
+tfoot td{font-weight:800;background:var(--soft)}
+input,select{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--input);font-size:15px;color:var(--text)}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px;font-weight:700}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin:12px 0}
+.btn{background:var(--header);color:var(--header-text);border:none;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.btn.danger{background:var(--accent);color:#fff}
+.btn.small{padding:6px 10px;font-size:13px}
+.bar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--header)}
+.bar>div.over{background:var(--accent)}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700}
+.badge.paid{background:var(--mint)}.badge.unpaid{background:var(--yellow)}.badge.overdue{background:var(--accent);color:#fff}
+.badge.over{background:var(--accent);color:#fff}.badge.ok{background:var(--mint)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}.hero .big{font-size:36px}table{font-size:13px}}
+details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin-top:6px;font-size:14px}
+.note{font-size:13px;color:var(--muted);margin:8px 0}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+.progress-label{display:flex;justify-content:space-between;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>SIMPLE BUDGET</h1>
+<p id="hdrSub">Emma &middot; January 2027 &middot; Monthly &middot; Works offline &mdash; no Excel, no Google Sheets needed</p>
+<div class="theme-row">
+<span style="font-size:13px">Theme:</span>
+<button class="theme-dot active" data-theme-btn="sage" onclick="setTheme('sage')">Sage &amp; Blush</button>
+<button class="theme-dot" data-theme-btn="lavender" onclick="setTheme('lavender')">Lavender</button>
+<button class="theme-dot" data-theme-btn="classic" onclick="setTheme('classic')">Classic White</button>
+<span style="font-size:12px;opacity:.9;margin-left:auto" id="savedNote">Saved on this device</span>
+</div>
+</div></header>
+
+<div class="wrap">
+<nav id="nav">
+<button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard')">Dashboard</button>
+<button class="nav-btn" data-page="income" onclick="showPage('income')">Income</button>
+<button class="nav-btn" data-page="transactions" onclick="showPage('transactions')">Transactions</button>
+<button class="nav-btn" data-page="bills" onclick="showPage('bills')">Bills</button>
+<button class="nav-btn" data-page="savings" onclick="showPage('savings')">Savings</button>
+<button class="nav-btn" data-page="debt" onclick="showPage('debt')">Debt</button>
+<button class="nav-btn" data-page="monthly" onclick="showPage('monthly')">Monthly</button>
+<button class="nav-btn" data-page="settings" onclick="showPage('settings')">Settings</button>
+<button class="nav-btn" data-page="help" onclick="showPage('help')">Help</button>
+</nav>
+
+<!-- DASHBOARD -->
+<section class="page active" id="page-dashboard">
+<div class="hero" id="safeHero">
+<div class="label">SAFE TO SPEND &mdash; LEFT TO SPEND</div>
+<div class="big" id="heroLeft">$980.00</div>
+<div class="sub" id="heroSub">Income &minus; Bills &minus; Expenses &minus; Savings &minus; Debt &middot; January 2027</div>
+</div>
+<div class="grid" id="kpiGrid"></div>
+<div class="grid" id="glanceGrid"></div>
+<div class="row2">
+<div class="card"><h3>Cash Flow Summary</h3><div id="cashFlow" style="margin-top:8px"></div></div>
+<div class="card"><h3>Top 5 Spending</h3><div id="top5" style="margin-top:8px"></div></div>
+</div>
+<h2>Budget vs Actual</h2>
+<div id="budgetBars"></div>
+<p class="note">Budget amounts are editable in Settings. Red means you spent more than the budget for that category.</p>
+<h2>Spending by Category</h2>
+<div id="catBars"></div>
+</section>
+
+<!-- INCOME -->
+<section class="page" id="page-income">
+<h2>Income</h2>
+<p class="note">One row per income. Total Income updates on the Dashboard straight away.</p>
+<div id="incomeTable"></div>
+<div class="form">
+<div><label>Source</label><select id="inSource"><option>Salary</option><option>Freelance</option><option>Side Hustle</option><option>Other Income</option></select></div>
+<div><label>Description</label><input id="inDesc" placeholder="e.g. Monthly Salary"></div>
+<div><label>Date</label><input id="inDate" type="date" value="2027-01-01"></div>
+<div><label>Amount</label><input id="inAmount" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addIncome()">+ Add Income</button></div>
+</div>
+</section>
+
+<!-- TRANSACTIONS -->
+<section class="page" id="page-transactions">
+<h2>Transactions</h2>
+<p class="note">Log every spend here. Only rows with Type = Expense count towards Total Expenses.</p>
+<div class="form">
+<div><label>Date</label><input id="txDate" type="date" value="2027-01-31"></div>
+<div><label>Category</label><select id="txCat"></select></div>
+<div><label>Description</label><input id="txDesc" placeholder="e.g. Groceries - Weekly shop"></div>
+<div><label>Amount</label><input id="txAmount" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div><label>Type</label><select id="txType"><option>Expense</option><option>Income</option></select></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addTx()">+ Add Transaction</button></div>
+</div>
+<div id="txTable"></div>
+</section>
+
+<!-- BILLS -->
+<section class="page" id="page-bills">
+<h2>Bills &amp; Subscriptions</h2>
+<p class="note">Tap a status to change it: Unpaid &rarr; Paid &rarr; Overdue. Mark a bill Paid when you pay it.</p>
+<div id="billsTable"></div>
+<div class="form">
+<div><label>Bill</label><input id="billName" placeholder="e.g. Rent"></div>
+<div><label>Category</label><select id="billCat"><option>Housing</option><option>Utilities</option><option>Subscriptions</option><option>Transport</option><option>Insurance</option><option>Other</option></select></div>
+<div><label>Amount</label><input id="billAmount" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div><label>Due Date</label><input id="billDate" type="date" value="2027-01-01"></div>
+<div><label>Status</label><select id="billStatus"><option>Unpaid</option><option>Paid</option><option>Overdue</option></select></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addBill()">+ Add Bill</button></div>
+</div>
+</section>
+
+<!-- SAVINGS -->
+<section class="page" id="page-savings">
+<h2>Savings Goals</h2>
+<p class="note">Progress % fills in automatically. Total Savings on the Dashboard is the sum of Saved So Far.</p>
+<div id="savingsList"></div>
+<div class="form">
+<div><label>Goal</label><input id="savGoal" placeholder="e.g. Emergency Fund"></div>
+<div><label>Target Amount</label><input id="savTarget" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div><label>Saved So Far</label><input id="savSaved" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addSaving()">+ Add Goal</button></div>
+</div>
+</section>
+
+<!-- DEBT -->
+<section class="page" id="page-debt">
+<h2>Debt</h2>
+<p class="note">Remaining After Payment = Balance &minus; Monthly Payment. Debt Payments on the Dashboard is the sum of the Monthly Payments.</p>
+<div id="debtTable"></div>
+<div class="form">
+<div><label>Debt</label><input id="debtName" placeholder="e.g. Credit Card"></div>
+<div><label>Balance</label><input id="debtBalance" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div><label>Monthly Payment</label><input id="debtPayment" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addDebt()">+ Add Debt</button></div>
+</div>
+</section>
+
+<!-- MONTHLY -->
+<section class="page" id="page-monthly">
+<h2>Monthly &mdash; Jan&ndash;Dec <span id="monthlyYear"></span></h2>
+<p class="note">Savings and Debt Payments are counted in the budget-period month only (January in the sample), just like the spreadsheet.</p>
+<div id="monthlyTable"></div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="page-settings">
+<h2>Settings</h2>
+<p class="note">Change these and everything updates. Your data is saved on this device only.</p>
+<div class="form" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+<div><label>Your Name</label><input id="setName"></div>
+<div><label>Currency Symbol</label><select id="setCurrency"><option>$</option><option>&euro;</option><option>&pound;</option></select></div>
+<div><label>Year</label><input id="setYear" type="number" step="1"></div>
+<div><label>Budget Period</label><select id="setPeriod"><option>Weekly</option><option>Biweekly</option><option>Monthly</option><option>By Paycheck</option></select></div>
+<div><label>Period Start</label><input id="setStart" type="date"></div>
+<div><label>Period End</label><input id="setEnd" type="date"></div>
+<div><label>Starting Balance</label><input id="setStarting" type="number" step="0.01" min="0"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="saveSettings()">Save Settings</button></div>
+</div>
+<h2>Category Budgets</h2>
+<div class="form" id="budgetForm"></div>
+<h2>Your Data &mdash; Backup</h2>
+<div class="card">
+<p style="font-size:14px">Your data is stored in this browser only. It does <b>not</b> sync between devices. Use Export to save a backup file, and Import to move it to another device.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<button class="btn" onclick="exportData()">Export Backup (.json)</button>
+<button class="btn ghost" onclick="document.getElementById('importFile').click()">Import Backup</button>
+<input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importData(event)">
+<button class="btn ghost" onclick="resetSample()">Reset to Sample Data</button>
+<button class="btn danger" onclick="clearAll()">Clear All (Blank)</button>
+</div>
+<p class="note">Reset to Sample restores Emma, January 2027. Clear All empties every table so you can start fresh.</p>
+</div>
+<h2>Add to Home Screen</h2>
+<div class="card"><p style="font-size:14px"><b>iPhone:</b> open this file in Safari &rarr; Share &rarr; Add to Home Screen.<br><b>Android:</b> open in Chrome &rarr; menu &middot;&middot;&middot; &rarr; Add to Home screen.<br>It then opens like an app, and works offline.</p></div>
+</section>
+
+<!-- HELP -->
+<section class="page" id="page-help">
+<h2>Help / FAQ</h2>
+<div id="faq"></div>
+<p class="note">Questions? Message us on Etsy &mdash; DigiPilotByWaqas. Thank you for using Simple Budget!</p>
+</section>
+
+<p class="footer">Simple Budget App &middot; DigiPilotByWaqas &middot; Works offline &middot; No bank sync &middot; No automatic import &middot; No bill reminders</p>
+</div>
+<script>
+var EXP_CATS=["Food","Dining","Transport","Shopping","Health","Entertainment","Housing","Utilities","Other"];
+var SAMPLE={
+ settings:{name:"Emma",currency:"$",year:2027,period:"Monthly",start:"2027-01-01",end:"2027-01-31",startingBalance:500},
+ budgets:{Food:550,Dining:200,Transport:150,Shopping:250,Health:100,Entertainment:100},
+ income:[
+  {source:"Salary",desc:"Monthly Salary",date:"2027-01-01",amount:4000,notes:"Paid monthly"},
+  {source:"Freelance",desc:"Design Project",date:"2027-01-15",amount:600,notes:""},
+  {source:"Side Hustle",desc:"Weekend Market Stall",date:"2027-01-20",amount:300,notes:""}],
+ transactions:[
+  {date:"2027-01-03",cat:"Food",desc:"Groceries - Supermarket",amount:180,type:"Expense"},
+  {date:"2027-01-05",cat:"Dining",desc:"Dinner with friends",amount:75,type:"Expense"},
+  {date:"2027-01-07",cat:"Transport",desc:"Bus pass top-up",amount:60,type:"Expense"},
+  {date:"2027-01-09",cat:"Shopping",desc:"Winter jacket",amount:140,type:"Expense"},
+  {date:"2027-01-10",cat:"Food",desc:"Groceries - Weekly shop",amount:150,type:"Expense"},
+  {date:"2027-01-12",cat:"Dining",desc:"Lunch out",amount:60,type:"Expense"},
+  {date:"2027-01-14",cat:"Health",desc:"Pharmacy",amount:90,type:"Expense"},
+  {date:"2027-01-17",cat:"Food",desc:"Groceries - Weekly shop",amount:110,type:"Expense"},
+  {date:"2027-01-19",cat:"Dining",desc:"Coffee & brunch",amount:45,type:"Expense"},
+  {date:"2027-01-21",cat:"Transport",desc:"Fuel",amount:60,type:"Expense"},
+  {date:"2027-01-24",cat:"Food",desc:"Groceries - Weekly shop",amount:80,type:"Expense"},
+  {date:"2027-01-26",cat:"Shopping",desc:"Home bits",amount:100,type:"Expense"},
+  {date:"2027-01-28",cat:"Entertainment",desc:"Cinema tickets",amount:80,type:"Expense"}],
+ bills:[
+  {name:"Rent",cat:"Housing",amount:1200,date:"2027-01-01",status:"Paid"},
+  {name:"Electricity",cat:"Utilities",amount:120,date:"2027-01-10",status:"Paid"},
+  {name:"Internet",cat:"Subscriptions",amount:65,date:"2027-01-15",status:"Paid"},
+  {name:"Mobile",cat:"Utilities",amount:50,date:"2027-01-18",status:"Unpaid"},
+  {name:"Netflix",cat:"Subscriptions",amount:15,date:"2027-01-20",status:"Paid"},
+  {name:"Gym",cat:"Subscriptions",amount:40,date:"2027-01-25",status:"Unpaid"}],
+ savings:[
+  {goal:"Emergency Fund",target:1000,saved:300},
+  {goal:"Vacation",target:800,saved:200},
+  {goal:"Christmas",target:500,saved:100}],
+ debt:[
+  {name:"Credit Card",balance:1200,payment:250},
+  {name:"Car Loan",balance:8000,payment:350}]
+};
+var KEY="simpleBudgetApp.v1";
+var state;
+try{var raw=localStorage.getItem(KEY);state=raw?JSON.parse(raw):JSON.parse(JSON.stringify(SAMPLE));}catch(e){state=JSON.parse(JSON.stringify(SAMPLE));}
+var theme=localStorage.getItem("simpleBudgetApp.theme")||"sage";
+function money(n){var c=(state&&state.settings?state.settings.currency:"$");return c+Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function sum(arr,fn){return arr.reduce(function(a,x){return a+(fn(x)||0);},0);}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function totals(){
+ var t={};
+ t.income=sum(state.income,function(x){return x.amount;});
+ t.bills=sum(state.bills,function(x){return x.amount;});
+ t.billsPaid=state.bills.filter(function(x){return x.status==="Paid";}).length;
+ t.billsUnpaid=state.bills.filter(function(x){return x.status!=="Paid";}).length;
+ t.unpaidSum=sum(state.bills.filter(function(x){return x.status!=="Paid";}),function(x){return x.amount;});
+ t.expenses=sum(state.transactions.filter(function(x){return x.type==="Expense";}),function(x){return x.amount;});
+ t.savings=sum(state.savings,function(x){return x.saved;});
+ t.debt=sum(state.debt,function(x){return x.payment;});
+ t.left=t.income-t.bills-t.expenses-t.savings-t.debt;
+ t.cash=state.settings.startingBalance+t.left;
+ t.rate=t.income? t.savings/t.income*100:0;
+ var d1=new Date(state.settings.start+"T00:00:00"),d2=new Date(state.settings.end+"T00:00:00");
+ var days=Math.max(1,Math.round((d2-d1)/86400000)+1);
+ t.avg=t.expenses/days; t.days=days;
+ t.cat={}; EXP_CATS.forEach(function(c){t.cat[c]=0;});
+ state.transactions.forEach(function(x){if(x.type==="Expense"){if(!(x.cat in t.cat))t.cat[x.cat]=0;t.cat[x.cat]+=x.amount;}});
+ var cands=[];
+ state.bills.forEach(function(b){cands.push({label:b.name,amount:b.amount});});
+ Object.keys(t.cat).forEach(function(c){if(t.cat[c]>0)cands.push({label:c==="Food"?"Groceries":c,amount:t.cat[c]});});
+ state.debt.forEach(function(d){cands.push({label:d.name,amount:d.payment});});
+ cands.sort(function(a,b){return b.amount-a.amount;});
+ t.top5=cands.slice(0,5);
+ return t;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+ var n=document.getElementById("savedNote"); if(n)n.textContent="Saved on this device \u2713";}
+function showPage(p){
+ document.querySelectorAll(".page").forEach(function(s){s.classList.remove("active");});
+ document.getElementById("page-"+p).classList.add("active");
+ document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.toggle("active",b.dataset.page===p);});
+ window.scrollTo({top:0});
+}
+function setTheme(th){
+ theme=th; document.documentElement.setAttribute("data-theme",th);
+ try{localStorage.setItem("simpleBudgetApp.theme",th);}catch(e){}
+ document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.classList.toggle("active",b.dataset.themeBtn===th);});
+}
+function renderAll(){
+ var t=totals(),s=state.settings;
+ document.getElementById("hdrSub").textContent=s.name+" \u00b7 "+monthName(s.start)+" "+s.year+" \u00b7 "+s.period+" \u00b7 Works offline \u2014 no Excel, no Google Sheets needed";
+ var hero=document.getElementById("safeHero");
+ hero.classList.toggle("over",t.left<0);
+ document.getElementById("heroLeft").textContent=money(t.left);
+ document.getElementById("heroLeft").classList.toggle("neg",false);
+ document.getElementById("heroSub").textContent="Income \u2212 Bills \u2212 Expenses \u2212 Savings \u2212 Debt \u00b7 "+monthName(s.start)+" "+s.year;
+ var kpis=[
+  ["Total Income",money(t.income),"Salary + freelance + side hustle",""],
+  ["Total Bills",money(t.bills),"Rent, utilities, subscriptions",""],
+  ["Total Expenses",money(t.expenses),"From Transactions",""],
+  ["Total Savings",money(t.savings),"Saved towards your goals","mint"],
+  ["Debt Payments",money(t.debt),"Paid this period",""],
+  ["Left to Spend",money(t.left),"Income \u2212 Bills \u2212 Expenses \u2212 Savings \u2212 Debt","pink"],
+  ["Savings Rate",t.rate.toFixed(1)+"%","Savings \u00f7 Income",""],
+  ["Cash Available",money(t.cash),"Starting balance + Left to Spend","yellow"],
+  ["Starting Balance",money(s.startingBalance),"From Settings",""]];
+ document.getElementById("kpiGrid").innerHTML=kpis.map(function(k){
+  return '<div class="card '+k[3]+'"><h3>'+k[0]+'</h3><div class="v'+(k[0]==="Left to Spend"&&t.left<0?" neg":"")+'">'+k[1]+'</div><div class="n">'+k[2]+'</div></div>';}).join("");
+ document.getElementById("glanceGrid").innerHTML=[
+  ["Bills Paid",t.billsPaid,"Out of "+state.bills.length+" bills"],
+  ["Bills Unpaid",t.billsUnpaid,"Still to pay \u00b7 "+money(t.unpaidSum)],
+  ["Transactions",state.transactions.length,"Logged this period"],
+  ["Savings Goals",state.savings.length,"Emergency, Vacation, Christmas"],
+  ["Avg Spend / Day",money(t.avg),"Expenses \u00f7 "+t.days+" days"]
+ ].map(function(k){return '<div class="card"><h3>'+k[0]+'</h3><div class="v">'+k[1]+'</div><div class="n">'+k[2]+'</div></div>';}).join("");
+ document.getElementById("cashFlow").innerHTML=[
+  ["Starting Balance",s.startingBalance],["+ Total Income",t.income],["\u2212 Total Bills",-t.bills],["\u2212 Total Expenses",-t.expenses],["\u2212 Total Savings",-t.savings],["\u2212 Debt Payments",-t.debt],["= Cash Available",t.cash]
+ ].map(function(r){return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);'+(r[0].indexOf("=")===0?"font-weight:800":"")+'"><span>'+r[0]+'</span><span>'+money(r[1])+'</span></div>';}).join("");
+ document.getElementById("top5").innerHTML=t.top5.length? t.top5.map(function(x,i){return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)"><span>'+(i+1)+'. '+esc(x.label)+'</span><b>'+money(x.amount)+'</b></div>';}).join(""):"<p class='note'>No spending yet.</p>";
+ var bars=Object.keys(state.budgets).map(function(c){
+  var a=t.cat[c]||0,b=state.budgets[c]||0,pct=b?Math.min(100,a/b*100):0,over=a>b;
+  return '<div class="card" style="margin-bottom:10px"><div class="progress-label"><span><b>'+esc(c)+'</b> &middot; '+money(a)+' of '+money(b)+'</span><span class="badge '+(over?"over":"ok")+'">'+(over?"Over by "+money(a-b):Math.round(b? a/b*100:0)+"% used")+'</span></div><div class="bar"><div class="'+(over?"over":"")+'" style="width:'+pct+'%"></div></div></div>';}).join("");
+ document.getElementById("budgetBars").innerHTML=bars;
+ var maxCat=Math.max.apply(null,Object.keys(t.cat).map(function(c){return t.cat[c];}).concat([1]));
+ document.getElementById("catBars").innerHTML=Object.keys(t.cat).filter(function(c){return t.cat[c]>0;}).sort(function(a,b){return t.cat[b]-t.cat[a];}).map(function(c){
+  return '<div class="card" style="margin-bottom:10px"><div class="progress-label"><span><b>'+esc(c)+'</b></span><span>'+money(t.cat[c])+'</span></div><div class="bar"><div style="width:'+Math.round(t.cat[c]/maxCat*100)+'%"></div></div></div>';}).join("")||"<p class='note'>No expenses yet.</p>";
+ renderIncome();renderTx();renderBills();renderSavings();renderDebt();renderMonthly();renderSettingsForm();renderFaq();
+}
+function monthName(iso){var m=["January","February","March","April","May","June","July","August","September","October","November","December"];var d=new Date(iso+"T00:00:00");return m[d.getMonth()]||"";}
+function renderIncome(){
+ var t=totals();
+ document.getElementById("incomeTable").innerHTML='<table><thead><tr><th>Source</th><th>Description</th><th>Date</th><th>Amount</th><th></th></tr></thead><tbody>'+
+ state.income.map(function(x,i){return '<tr><td>'+esc(x.source)+'</td><td>'+esc(x.desc)+'</td><td>'+esc(x.date)+'</td><td>'+money(x.amount)+'</td><td><button class="btn ghost small" onclick="delIncome('+i+')">Delete</button></td></tr>';}).join("")+
+ '</tbody><tfoot><tr><td colspan="3">TOTAL INCOME</td><td>'+money(t.income)+'</td><td></td></tr></tfoot></table>';
+}
+function renderTx(){
+ var sel=document.getElementById("txCat");
+ if(sel.options.length===0){EXP_CATS.forEach(function(c){var o=document.createElement("option");o.textContent=c;sel.appendChild(o);});}
+ var t=totals();
+ document.getElementById("txTable").innerHTML='<table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th>Type</th><th></th></tr></thead><tbody>'+
+ state.transactions.map(function(x,i){return '<tr><td>'+esc(x.date)+'</td><td>'+esc(x.cat)+'</td><td>'+esc(x.desc)+'</td><td>'+money(x.amount)+'</td><td>'+esc(x.type)+'</td><td><button class="btn ghost small" onclick="delTx('+i+')">Delete</button></td></tr>';}).join("")+
+ '</tbody><tfoot><tr><td colspan="3">TOTAL EXPENSES</td><td>'+money(t.expenses)+'</td><td colspan="2">'+state.transactions.length+' transactions</td></tr></tfoot></table>';
+}
+function renderBills(){
+ var t=totals();
+ document.getElementById("billsTable").innerHTML='<table><thead><tr><th>Bill</th><th>Category</th><th>Amount</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>'+
+ state.bills.map(function(x,i){var cls=x.status==="Paid"?"paid":x.status==="Overdue"?"overdue":"unpaid";
+  return '<tr><td>'+esc(x.name)+'</td><td>'+esc(x.cat)+'</td><td>'+money(x.amount)+'</td><td>'+esc(x.date)+'</td><td><button class="badge '+cls+'" onclick="cycleBill('+i+')" title="Tap to change status">'+esc(x.status)+'</button></td><td><button class="btn ghost small" onclick="delBill('+i+')">Delete</button></td></tr>';}).join("")+
+ '</tbody><tfoot><tr><td colspan="2">TOTAL BILLS</td><td>'+money(t.bills)+'</td><td colspan="2">Still unpaid: '+money(t.unpaidSum)+'</td><td></td></tr></tfoot></table>';
+}
+function renderSavings(){
+ document.getElementById("savingsList").innerHTML=state.savings.map(function(x,i){
+  var pct=x.target?Math.min(100,Math.round(x.saved/x.target*100)):0;
+  return '<div class="card" style="margin-bottom:10px"><div class="progress-label"><span><b>'+esc(x.goal)+'</b></span><span>'+money(x.saved)+' of '+money(x.target)+' &middot; '+pct+'%</span></div><div class="bar"><div style="width:'+pct+'%"></div></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input type="number" step="0.01" min="0" value="'+x.saved+'" style="max-width:160px" onchange="editSaving('+i+',\'saved\',this.value)" aria-label="Saved so far"><input type="number" step="0.01" min="0" value="'+x.target+'" style="max-width:160px" onchange="editSaving('+i+',\'target\',this.value)" aria-label="Target"><span style="font-size:13px;color:var(--muted);align-self:center">Remaining: '+money(Math.max(0,x.target-x.saved))+'</span><button class="btn ghost small" onclick="delSaving('+i+')">Delete</button></div></div>';}).join("")||"<p class='note'>No savings goals yet.</p>";
+}
+function renderDebt(){
+ var t=totals();
+ document.getElementById("debtTable").innerHTML='<table><thead><tr><th>Debt</th><th>Balance</th><th>Monthly Payment</th><th>Remaining After Payment</th><th></th></tr></thead><tbody>'+
+ state.debt.map(function(x,i){return '<tr><td>'+esc(x.name)+'</td><td>'+money(x.balance)+'</td><td>'+money(x.payment)+'</td><td>'+money(x.balance-x.payment)+'</td><td><button class="btn ghost small" onclick="delDebt('+i+')">Delete</button></td></tr>';}).join("")+
+ '</tbody><tfoot><tr><td>TOTAL</td><td>'+money(sum(state.debt,function(x){return x.balance;}))+'</td><td>'+money(t.debt)+'</td><td></td><td></td></tr></tfoot></table>';
+}
+function renderMonthly(){
+ var t=totals(),months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+ var periodMonth=monthName(state.settings.start);
+ document.getElementById("monthlyYear").textContent=state.settings.year;
+ document.getElementById("monthlyTable").innerHTML='<table><thead><tr><th>Month</th><th>Income</th><th>Bills</th><th>Expenses</th><th>Savings</th><th>Debt</th><th>Left</th><th>Rate</th></tr></thead><tbody>'+
+ months.map(function(m){
+  var isP=(m===periodMonth);
+  return '<tr><td>'+m+(isP?" \u2022":"")+'</td><td>'+money(isP?t.income:0)+'</td><td>'+money(isP?t.bills:0)+'</td><td>'+money(isP?t.expenses:0)+'</td><td>'+money(isP?t.savings:0)+'</td><td>'+money(isP?t.debt:0)+'</td><td>'+money(isP?t.left:0)+'</td><td>'+(isP?t.rate.toFixed(1)+"%":"\u2014")+'</td></tr>';}).join("")+
+ '</tbody><tfoot><tr><td>TOTAL</td><td>'+money(t.income)+'</td><td>'+money(t.bills)+'</td><td>'+money(t.expenses)+'</td><td>'+money(t.savings)+'</td><td>'+money(t.debt)+'</td><td>'+money(t.left)+'</td><td>'+t.rate.toFixed(1)+'%</td></tr></tfoot></table>';
+}
+function renderSettingsForm(){
+ var s=state.settings;
+ document.getElementById("setName").value=s.name;
+ document.getElementById("setCurrency").value=s.currency;
+ document.getElementById("setYear").value=s.year;
+ document.getElementById("setPeriod").value=s.period;
+ document.getElementById("setStart").value=s.start;
+ document.getElementById("setEnd").value=s.end;
+ document.getElementById("setStarting").value=s.startingBalance;
+ document.getElementById("budgetForm").innerHTML=Object.keys(state.budgets).map(function(c){
+  return '<div><label>'+esc(c)+' Budget</label><input type="number" step="0.01" min="0" value="'+state.budgets[c]+'" onchange="editBudget(\''+c+'\',this.value)"></div>';}).join("");
+}
+var FAQ=[
+ ["How do I set up my budget?","Go to Settings. Set your Name, Currency, Year, Budget Period, Period Start, Period End and Starting Balance. Everything else updates automatically."],
+ ["How do I add income?","Go to Income, pick the Source, type a Description, the Date and the Amount. Total Income on the Dashboard updates straight away."],
+ ["How do I log a spend?","Go to Transactions, pick the Date and Category, type a Description and the Amount, and set Type to Expense. Only Expense rows count towards Total Expenses."],
+ ["How does the Bills Paid status work?","In Bills, tap a bill's status to change it: Unpaid, Paid or Overdue. Mark a bill Paid when you pay it. The Dashboard counts how many bills are Paid and Unpaid."],
+ ["How do Savings Goals progress % work?","In Savings, type a Goal, its Target Amount and how much you have Saved So Far. Progress % = Saved So Far / Target Amount, and Remaining = Target - Saved."],
+ ["How do Debt payments work?","In Debt, type the Debt name, its Balance and your Monthly Payment. Remaining After Payment = Balance - Monthly Payment. Debt Payments on the Dashboard is the sum of the Monthly Payments."],
+ ["What do Left to Spend and Cash Available mean?","Left to Spend = Income - Bills - Expenses - Savings - Debt Payments. Cash Available = Starting Balance + Left to Spend. If Left to Spend goes below $0, you have spent more than you earned this period."],
+ ["What is Budget vs Actual?","The Dashboard compares a Budget per category with your Actual spending from Transactions. It turns red when you spend more than the budget. Change the budgets in Settings."],
+ ["How do I change my categories?","Categories are Food, Dining, Transport, Shopping, Health, Entertainment, Housing, Utilities and Other. Pick them in Transactions when you log a spend."],
+ ["How do I start a new budget period?","Change the Year, Budget Period, Period Start and Period End in Settings, and replace the rows in Income, Transactions and Bills. Or use Clear All in Settings to start blank."],
+ ["What is NOT in this app?","No bank sync, no automatic import, no bill reminders. The currency symbol in Settings changes the symbol shown everywhere. Your data is stored in this browser only and does not sync between devices — use Export / Import in Settings to move it."],
+ ["Which year is the sample data?","The sample data is January 2027 (Emma) — change the year and dates in Settings and the whole planner follows your year."]
+];
+function renderFaq(){
+ document.getElementById("faq").innerHTML=FAQ.map(function(f){return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>';}).join("");
+}
+function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;}
+function addIncome(){var a=num("inAmount");if(!a){alert("Please enter an amount.");return;}
+ state.income.push({source:document.getElementById("inSource").value,desc:document.getElementById("inDesc").value||"Income",date:document.getElementById("inDate").value||state.settings.start,amount:a,notes:""});
+ document.getElementById("inDesc").value="";document.getElementById("inAmount").value="";save();renderAll();}
+function delIncome(i){state.income.splice(i,1);save();renderAll();}
+function addTx(){var a=num("txAmount");if(!a){alert("Please enter an amount.");return;}
+ state.transactions.push({date:document.getElementById("txDate").value||state.settings.start,cat:document.getElementById("txCat").value,desc:document.getElementById("txDesc").value||"Expense",amount:a,type:document.getElementById("txType").value});
+ document.getElementById("txDesc").value="";document.getElementById("txAmount").value="";save();renderAll();}
+function delTx(i){state.transactions.splice(i,1);save();renderAll();}
+function addBill(){var a=num("billAmount");if(!a){alert("Please enter an amount.");return;}
+ state.bills.push({name:document.getElementById("billName").value||"Bill",cat:document.getElementById("billCat").value,amount:a,date:document.getElementById("billDate").value||state.settings.start,status:document.getElementById("billStatus").value});
+ document.getElementById("billName").value="";document.getElementById("billAmount").value="";save();renderAll();}
+function delBill(i){state.bills.splice(i,1);save();renderAll();}
+function cycleBill(i){var order=["Unpaid","Paid","Overdue"];state.bills[i].status=order[(order.indexOf(state.bills[i].status)+1)%3];save();renderAll();}
+function addSaving(){var t=num("savTarget");if(!document.getElementById("savGoal").value){alert("Please enter a goal name.");return;}
+ state.savings.push({goal:document.getElementById("savGoal").value,target:t,saved:num("savSaved")});
+ document.getElementById("savGoal").value="";document.getElementById("savTarget").value="";document.getElementById("savSaved").value="";save();renderAll();}
+function editSaving(i,f,v){var n=parseFloat(v);state.savings[i][f]=isNaN(n)?0:n;save();renderAll();}
+function delSaving(i){state.savings.splice(i,1);save();renderAll();}
+function addDebt(){var p=num("debtPayment");if(!document.getElementById("debtName").value){alert("Please enter a debt name.");return;}
+ state.debt.push({name:document.getElementById("debtName").value,balance:num("debtBalance"),payment:p});
+ document.getElementById("debtName").value="";document.getElementById("debtBalance").value="";document.getElementById("debtPayment").value="";save();renderAll();}
+function delDebt(i){state.debt.splice(i,1);save();renderAll();}
+function editBudget(c,v){var n=parseFloat(v);state.budgets[c]=isNaN(n)?0:n;save();renderAll();}
+function saveSettings(){
+ state.settings.name=document.getElementById("setName").value||"Emma";
+ state.settings.currency=document.getElementById("setCurrency").value;
+ state.settings.year=parseInt(document.getElementById("setYear").value)||2027;
+ state.settings.period=document.getElementById("setPeriod").value;
+ state.settings.start=document.getElementById("setStart").value||state.settings.start;
+ state.settings.end=document.getElementById("setEnd").value||state.settings.end;
+ state.settings.startingBalance=num("setStarting");
+ save();renderAll();alert("Settings saved.");
+}
+function exportData(){
+ var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Simple_Budget_Backup.json";a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+}
+function importData(ev){
+ var f=ev.target.files[0];if(!f)return;
+ var r=new FileReader();
+ r.onload=function(){try{var d=JSON.parse(r.result);if(!d.settings||!d.transactions)throw 0;state=d;save();renderAll();alert("Backup imported.");}catch(e){alert("That file is not a valid Simple Budget backup.");}};
+ r.readAsText(f);ev.target.value="";
+}
+function resetSample(){if(!confirm("Reset to the Emma, January 2027 sample data? Your current data will be replaced."))return;
+ state=JSON.parse(JSON.stringify(SAMPLE));save();renderAll();showPage("dashboard");}
+function clearAll(){if(!confirm("Clear everything and start blank? This cannot be undone (unless you exported a backup first)."))return;
+ state={settings:{name:"",currency:"$",year:2027,period:"Monthly",start:"2027-01-01",end:"2027-01-31",startingBalance:0},budgets:{Food:550,Dining:200,Transport:150,Shopping:250,Health:100,Entertainment:100},income:[],transactions:[],bills:[],savings:[],debt:[]};
+ save();renderAll();showPage("dashboard");}
+setTheme(theme);
+renderAll();
+</script>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+</script>
+</body>
+</html>

@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sage">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADHD Life Planner App — DigiPilotByWaqas</title>
+<style>
+:root{--radius:14px}
+html[data-theme="sage"]{--bg:#FDFBF7;--card:#FFFFFF;--header:#7A9A7E;--header-text:#FFFFFF;--accent:#D95D4E;--pink:#D9A5A5;--mint:#C8E6D5;--input:#EAF2E6;--text:#1F2937;--muted:#6B7280;--border:#D1D5DB;--yellow:#F2D38A;--soft:#F3F4F6}
+html[data-theme="lavender"]{--bg:#FBFAF7;--card:#FFFFFF;--header:#8B6FB0;--header-text:#FFFFFF;--accent:#B03A5B;--pink:#F2C9C9;--mint:#DDD3EC;--input:#EDE7F3;--text:#2E2A33;--muted:#6B7280;--border:#D1D5DB;--yellow:#F5D98A;--soft:#F3F4F6}
+html[data-theme="blush"]{--bg:#FDF7F5;--card:#FFFFFF;--header:#C97B84;--header-text:#FFFFFF;--accent:#B03A5B;--pink:#F2C9C9;--mint:#F6D9DE;--input:#F9E8E6;--text:#2E2A33;--muted:#6B7280;--border:#E5D5D5;--yellow:#F5D98A;--soft:#F3F4F6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding-bottom:90px}
+header{background:var(--header);color:var(--header-text);padding:18px 16px 14px;position:sticky;top:0;z-index:20}
+header .wrap{max-width:960px;margin:0 auto}
+header h1{font-size:22px;letter-spacing:.5px}
+header p{opacity:.9;font-size:13px}
+.theme-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.theme-dot{border:2px solid rgba(255,255,255,.6);border-radius:20px;padding:4px 12px;font-size:12px;cursor:pointer;background:rgba(255,255,255,.15);color:var(--header-text)}
+.theme-dot.active{background:#fff;color:#1F2937;border-color:#fff;font-weight:700}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.nav-btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:20px;padding:8px 14px;font-size:14px;cursor:pointer}
+.nav-btn.active{background:var(--header);color:var(--header-text);border-color:var(--header);font-weight:700}
+.page{display:none}.page.active{display:block}
+.hero{background:var(--header);color:var(--header-text);border-radius:var(--radius);padding:22px;text-align:center;margin-bottom:14px}
+.hero .label{font-size:12px;letter-spacing:2px;opacity:.9}
+.hero .big{font-size:44px;font-weight:800;line-height:1.1;margin:6px 0}
+.hero .sub{font-size:14px;opacity:.95}
+.hero.over{background:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.card h3{font-size:11px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.card .v{font-size:22px;font-weight:800;margin-top:4px}
+.card .n{font-size:12px;color:var(--muted)}
+.card.pink{background:var(--pink)}.card.mint{background:var(--mint)}.card.yellow{background:var(--yellow)}
+.neg{color:var(--accent)!important;font-weight:700}
+h2{font-size:18px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;font-size:14px}
+th{background:var(--header);color:var(--header-text);text-align:left;padding:10px 8px;font-size:12px}
+td{padding:10px 8px;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:none}
+tfoot td{font-weight:800;background:var(--soft)}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--input);font-size:15px;color:var(--text)}
+textarea{min-height:80px;resize:vertical}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px;font-weight:700}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin:12px 0}
+.btn{background:var(--header);color:var(--header-text);border:none;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.btn.danger{background:var(--accent);color:#fff}
+.btn.small{padding:6px 10px;font-size:13px}
+.bar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--header)}
+.bar>div.over{background:var(--accent)}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700}
+.badge.paid{background:var(--mint)}.badge.unpaid{background:var(--yellow)}.badge.overdue{background:var(--accent);color:#fff}
+.badge.over{background:var(--accent);color:#fff}.badge.ok{background:var(--mint)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}.hero .big{font-size:36px}table{font-size:13px}}
+details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin-top:6px;font-size:14px}
+.note{font-size:13px;color:var(--muted);margin:8px 0}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+.progress-label{display:flex;justify-content:space-between;font-size:13px}
+.checkrow{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--border);font-size:15px}
+.checkrow:last-child{border-bottom:none}
+.checkrow input[type=checkbox]{width:22px;height:22px;accent-color:var(--header);flex:0 0 auto}
+.checkrow .done{ text-decoration:line-through;color:var(--muted)}
+.chip{display:inline-block;background:var(--mint);border:1px solid var(--header);border-radius:20px;padding:8px 14px;margin:0 6px 8px 0;font-size:14px}
+.timer-big{font-size:56px;font-weight:800;text-align:center;margin:10px 0}
+.mood-btn{border:1px solid var(--border);background:var(--card);border-radius:12px;padding:10px 6px;font-size:14px;cursor:pointer;text-align:center}
+.mood-btn.active{background:var(--header);color:var(--header-text);border-color:var(--header);font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>ADHD LIFE PLANNER</h1>
+<p id="hdrSub">Emma &middot; January 2027 &middot; Works offline &mdash; no account, no sync, no subscription</p>
+<div class="theme-row">
+<span style="font-size:13px">Theme:</span>
+<button class="theme-dot active" data-theme-btn="sage" onclick="setTheme('sage')">Calm Sage</button>
+<button class="theme-dot" data-theme-btn="lavender" onclick="setTheme('lavender')">Soft Lavender</button>
+<button class="theme-dot" data-theme-btn="blush" onclick="setTheme('blush')">Blush Pink</button>
+<span style="font-size:12px;opacity:.9;margin-left:auto" id="savedNote">Saved on this device</span>
+</div>
+</div></header>
+
+<div class="wrap">
+<nav id="nav">
+<button class="nav-btn active" data-page="home" onclick="showPage('home')">Home</button>
+<button class="nav-btn" data-page="plan" onclick="showPage('plan')">Plan</button>
+<button class="nav-btn" data-page="money" onclick="showPage('money')">Money</button>
+<button class="nav-btn" data-page="wellness" onclick="showPage('wellness')">Wellness</button>
+<button class="nav-btn" data-page="mind" onclick="showPage('mind')">Mind</button>
+<button class="nav-btn" data-page="goals" onclick="showPage('goals')">Goals</button>
+<button class="nav-btn" data-page="people" onclick="showPage('people')">People</button>
+<button class="nav-btn" data-page="household" onclick="showPage('household')">Household</button>
+<button class="nav-btn" data-page="learn" onclick="showPage('learn')">Learn</button>
+<button class="nav-btn" data-page="explore" onclick="showPage('explore')">Explore</button>
+<button class="nav-btn" data-page="career" onclick="showPage('career')">Career</button>
+<button class="nav-btn" data-page="settings" onclick="showPage('settings')">Settings</button>
+<button class="nav-btn" data-page="help" onclick="showPage('help')">Help</button>
+</nav>
+
+<!-- HOME -->
+<section class="page active" id="page-home">
+<div class="hero" id="safeHero">
+<div class="label">SAFE TO SPEND &mdash; LEFT TO SPEND</div>
+<div class="big" id="heroLeft">$980.00</div>
+<div class="sub" id="heroSub">Income &minus; Bills &minus; Expenses &minus; Savings &minus; Debt &middot; January 2027</div>
+</div>
+<div class="grid" id="homeKpis"></div>
+<h2>Your Top 3 for today</h2>
+<div class="card"><div id="top3List"></div>
+<p class="note">Pick your Top 3 in Plan. Tick one off and it is done — no guilt, no streak to break.</p></div>
+<h2>How are you feeling?</h2>
+<div class="card">
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px" id="moodBtns"></div>
+<p class="note" id="moodNote"></p>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+<select id="moodWord" style="max-width:220px"><option>Calm</option><option>Happy</option><option>Okay</option><option>Tired</option><option>Anxious</option><option>Low</option></select>
+<button class="btn small" onclick="logMood()">Log today's mood</button>
+</div></div>
+<h2>Bills due</h2>
+<div id="homeBills"></div>
+<div class="row2">
+<div class="card"><h3>Water today</h3><div class="v" id="waterVal">6 / 8 glasses</div>
+<div style="display:flex;gap:8px;margin-top:10px"><button class="btn small" onclick="chgWater(1)">+ 1 glass</button><button class="btn ghost small" onclick="chgWater(-1)">- 1 glass</button></div></div>
+<div class="card"><h3>Sleep last night</h3><div class="v" id="sleepVal">7h 20m</div><div class="n">Average this week &middot; log it in Wellness</div></div>
+</div>
+</section>
+
+<!-- PLAN -->
+<section class="page" id="page-plan">
+<h2>Plan — tasks, projects &amp; focus</h2>
+<p class="note">Tick a task when it is done. Star it to make it one of your Top 3. Gentle nudges, no streaks to break.</p>
+<div id="taskList"></div>
+<div class="form">
+<div><label>New task</label><input id="taskTitle" placeholder="e.g. Call the dentist"></div>
+<div><label>Date</label><input id="taskDate" type="date" value="2027-01-31"></div>
+<div style="display:flex;align-items:flex-end;gap:8px"><button class="btn" onclick="addTask()">+ Add Task</button>
+<label style="display:flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="taskTop3" style="width:20px;height:20px"> Top 3</label></div>
+</div>
+<h2>Brain dump</h2>
+<p class="note">Get it out of your head and into the inbox. Sort it later — or not at all.</p>
+<div class="card"><div id="dumpList"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><input id="dumpText" placeholder="Something on your mind..."><button class="btn small" onclick="addDump()">+ Add</button></div></div>
+<h2>Projects</h2>
+<div id="projectList"></div>
+<h2>Focus timer</h2>
+<div class="card"><div class="timer-big" id="timerText">25:00</div>
+<p class="note" style="text-align:center">One small focus block. When the timer ends, take a break — you earned it.</p>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+<button class="btn" onclick="startTimer()">Start focus</button>
+<button class="btn ghost" onclick="pauseTimer()">Pause</button>
+<button class="btn ghost" onclick="resetTimer()">Reset 25:00</button></div></div>
+<h2>Countdowns</h2>
+<div id="countdownList"></div>
+</section>
+
+<!-- MONEY -->
+<section class="page" id="page-money">
+<h2>Money</h2>
+<p class="note">Income, spending, bills, savings and debt — the same simple budget, inside your planner.</p>
+<div class="grid" id="moneyKpis"></div>
+<h2>Budget vs Actual</h2>
+<div id="budgetBars"></div>
+<h2>Income</h2>
+<div id="incomeTable"></div>
+<div class="form">
+<div><label>Source</label><select id="inSource"><option>Salary</option><option>Freelance</option><option>Side Hustle</option><option>Other Income</option></select></div>
+<div><label>Description</label><input id="inDesc" placeholder="e.g. Monthly Salary"></div>
+<div><label>Date</label><input id="inDate" type="date" value="2027-01-01"></div>
+<div><label>Amount</label><input id="inAmount" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addIncome()">+ Add Income</button></div>
+</div>
+<h2>Transactions</h2>
+<div class="form">
+<div><label>Date</label><input id="txDate" type="date" value="2027-01-31"></div>
+<div><label>Category</label><select id="txCat"></select></div>
+<div><label>Description</label><input id="txDesc" placeholder="e.g. Groceries - Weekly shop"></div>
+<div><label>Amount</label><input id="txAmount" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div><label>Type</label><select id="txType"><option>Expense</option><option>Income</option></select></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addTx()">+ Add Transaction</button></div>
+</div>
+<div id="txTable"></div>
+<h2>Bills &amp; Subscriptions</h2>
+<p class="note">Tap a status to change it: Unpaid &rarr; Paid &rarr; Overdue.</p>
+<div id="billsTable"></div>
+<div class="form">
+<div><label>Bill</label><input id="billName" placeholder="e.g. Rent"></div>
+<div><label>Category</label><select id="billCat"><option>Housing</option><option>Utilities</option><option>Subscriptions</option><option>Transport</option><option>Insurance</option><option>Other</option></select></div>
+<div><label>Amount</label><input id="billAmount" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div><label>Due Date</label><input id="billDate" type="date" value="2027-01-01"></div>
+<div><label>Status</label><select id="billStatus"><option>Unpaid</option><option>Paid</option><option>Overdue</option></select></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addBill()">+ Add Bill</button></div>
+</div>
+<h2>Savings Goals</h2>
+<div id="savingsList"></div>
+<div class="form">
+<div><label>Goal</label><input id="savGoal" placeholder="e.g. Emergency Fund"></div>
+<div><label>Target Amount</label><input id="savTarget" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div><label>Saved So Far</label><input id="savSaved" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addSaving()">+ Add Goal</button></div>
+</div>
+<h2>Debt</h2>
+<div id="debtTable"></div>
+<div class="form">
+<div><label>Debt</label><input id="debtName" placeholder="e.g. Credit Card"></div>
+<div><label>Balance</label><input id="debtBalance" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div><label>Monthly Payment</label><input id="debtPayment" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addDebt()">+ Add Debt</button></div>
+</div>
+</section>
+
+<!-- WELLNESS -->
+<section class="page" id="page-wellness">
+<h2>Wellness — habits, routines, meals &amp; rest</h2>
+<h2>Habits</h2>
+<p class="note">Tap + when you do a habit. No streaks to break — just notice the pattern.</p>
+<div id="habitList"></div>
+<h2>Morning routine</h2>
+<div class="card"><div id="routineMorning"></div></div>
+<h2>Evening routine</h2>
+<div class="card"><div id="routineEvening"></div></div>
+<h2>Meal planner — this week</h2>
+<div id="mealTable"></div>
+<h2>Grocery list</h2>
+<div class="card"><div id="groceryList"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><input id="groceryText" placeholder="Add an item..."><button class="btn small" onclick="addGrocery()">+ Add</button></div></div>
+<h2>Sleep tracker</h2>
+<div id="sleepTable"></div>
+<div class="form">
+<div><label>Date</label><input id="sleepDate" type="date" value="2027-01-31"></div>
+<div><label>Hours slept</label><input id="sleepHours" type="number" step="0.1" min="0" max="24" placeholder="7.5"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addSleep()">+ Log Sleep</button></div>
+</div>
+<h2>Medication &amp; supplements</h2>
+<div id="medList"></div>
+<h2>Fitness &amp; movement</h2>
+<div id="fitnessList"></div>
+<div class="form">
+<div><label>Date</label><input id="fitDate" type="date" value="2027-01-31"></div>
+<div><label>Activity</label><input id="fitAct" placeholder="e.g. 30-min walk"></div>
+<div><label>Minutes</label><input id="fitMins" type="number" min="0" placeholder="30"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addFitness()">+ Log Activity</button></div>
+</div>
+</section>
+
+<!-- MIND -->
+<section class="page" id="page-mind">
+<h2>Mind — mood, journal &amp; gratitude</h2>
+<h2>Mood &amp; energy</h2>
+<div id="moodTable"></div>
+<h2>Journal</h2>
+<p class="note">A prompt when you want one, a blank page when you don't.</p>
+<div class="card"><p style="font-size:14px"><b>Today's prompt:</b> <span id="journalPrompt">What is one small thing that went well today?</span></p></div>
+<div id="journalList"></div>
+<div class="form" style="grid-template-columns:1fr">
+<div><label>Title</label><input id="jTitle" placeholder="e.g. A quiet Thursday"></div>
+<div><label>Write freely</label><textarea id="jText" placeholder="Write a few lines..."></textarea></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addJournal()">+ Add Journal Entry</button></div>
+</div>
+<h2>Gratitude jar</h2>
+<div class="card"><div id="gratitudeList"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><input id="gratText" placeholder="Something you are grateful for..."><button class="btn small" onclick="addGratitude()">+ Add</button></div></div>
+<h2>Dopamine menu</h2>
+<p class="note">Small, easy joys for a low-energy moment. Pick one — no scrolling needed.</p>
+<div class="card"><div id="dopamineList"></div></div>
+</section>
+
+<!-- GOALS -->
+<section class="page" id="page-goals">
+<h2>Goals &amp; vision</h2>
+<h2>Vision board</h2>
+<div class="card"><div id="visionBoard"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><input id="visionText" placeholder="Add a dream or a word for the year..."><button class="btn small" onclick="addVision()">+ Add</button></div></div>
+<h2>Goals</h2>
+<div id="goalList"></div>
+<div class="form">
+<div><label>Goal</label><input id="goalName" placeholder="e.g. Read 12 books"></div>
+<div><label>Target</label><input id="goalTarget" type="number" step="0.01" min="0" placeholder="12"></div>
+<div><label>Saved / done so far</label><input id="goalSaved" type="number" step="0.01" min="0" placeholder="0"></div>
+<div><label>Unit</label><input id="goalUnit" placeholder="e.g. books, $, %"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addGoal()">+ Add Goal</button></div>
+</div>
+</section>
+
+<!-- PEOPLE -->
+<section class="page" id="page-people">
+<h2>People — your inner circle</h2>
+<div id="peopleTable"></div>
+<h2>Birthdays &amp; special dates</h2>
+<div id="birthdayList"></div>
+<h2>Gift ideas bank</h2>
+<div id="giftTable"></div>
+<div class="form">
+<div><label>For</label><input id="giftFor" placeholder="e.g. Mum"></div>
+<div><label>Idea</label><input id="giftIdea" placeholder="e.g. Handmade scarf"></div>
+<div><label>Price</label><input id="giftPrice" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div><label>Status</label><select id="giftStatus"><option>Idea</option><option>Bought</option><option>Given</option></select></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addGift()">+ Add Gift Idea</button></div>
+</div>
+</section>
+
+<!-- HOUSEHOLD -->
+<section class="page" id="page-household">
+<h2>Household — cleaning, chores &amp; home</h2>
+<h2>Cleaning schedule</h2>
+<div class="card"><div id="cleaningList"></div></div>
+<h2>Chore chart</h2>
+<div class="card"><div id="choreList"></div></div>
+<h2>Home inventory</h2>
+<div id="inventoryTable"></div>
+<div class="form">
+<div><label>Item</label><input id="invItem" placeholder="e.g. Spare light bulbs"></div>
+<div><label>Quantity</label><input id="invQty" type="number" min="0" placeholder="1"></div>
+<div><label>Where it lives</label><input id="invLoc" placeholder="e.g. Hall cupboard"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addInventory()">+ Add Item</button></div>
+</div>
+</section>
+
+<!-- LEARN -->
+<section class="page" id="page-learn">
+<h2>Learn — books, courses &amp; ideas</h2>
+<h2>Bookshelf</h2>
+<div id="bookList"></div>
+<div class="form">
+<div><label>Book</label><input id="bookTitle" placeholder="e.g. Atomic Habits"></div>
+<div><label>Author</label><input id="bookAuthor" placeholder="e.g. James Clear"></div>
+<div><label>Status</label><select id="bookStatus"><option>Reading</option><option>Finished</option><option>Want to read</option></select></div>
+<div><label>Progress %</label><input id="bookProg" type="number" min="0" max="100" placeholder="0"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addBook()">+ Add Book</button></div>
+</div>
+<h2>Courses</h2>
+<div id="courseList"></div>
+<h2>Ideas vault</h2>
+<div class="card"><div id="ideaList"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><input id="ideaText" placeholder="An idea to keep..."><button class="btn small" onclick="addIdea()">+ Add Idea</button></div></div>
+</section>
+
+<!-- EXPLORE -->
+<section class="page" id="page-explore">
+<h2>Explore — trips, packing &amp; bucket list</h2>
+<h2>Trips</h2>
+<div id="tripList"></div>
+<div class="form">
+<div><label>Trip</label><input id="tripName" placeholder="e.g. Paris"></div>
+<div><label>When</label><input id="tripWhen" placeholder="e.g. March 2027"></div>
+<div><label>Status</label><select id="tripStatus"><option>Planned</option><option>Idea</option><option>Booked</option></select></div>
+<div><label>Notes</label><input id="tripNotes" placeholder="e.g. 3 days — flights booked"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addTrip()">+ Add Trip</button></div>
+</div>
+<h2>Packing list — Paris</h2>
+<div class="card"><div id="packingList"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><input id="packText" placeholder="Add something to pack..."><button class="btn small" onclick="addPacking()">+ Add</button></div></div>
+<h2>Bucket list</h2>
+<div class="card"><div id="bucketList"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><input id="bucketText" placeholder="Something to do one day..."><button class="btn small" onclick="addBucket()">+ Add</button></div></div>
+</section>
+
+<!-- CAREER -->
+<section class="page" id="page-career">
+<h2>Career — side hustles &amp; income streams</h2>
+<h2>Side hustle tracker</h2>
+<div id="hustleTable"></div>
+<div class="form">
+<div><label>Hustle</label><input id="hustleName" placeholder="e.g. Weekend market stall"></div>
+<div><label>Income this month</label><input id="hustleIncome" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div><label>Note</label><input id="hustleNote" placeholder="e.g. Saturdays"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addHustle()">+ Add Hustle</button></div>
+</div>
+<h2>Income streams</h2>
+<div id="streamList"></div>
+<p class="note">Total income streams this month: <b id="streamTotal"></b> — matches Total Income in Money.</p>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="page-settings">
+<h2>Settings</h2>
+<p class="note">Change these and everything updates. Your data is saved on this device only.</p>
+<div class="form" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+<div><label>Your Name</label><input id="setName"></div>
+<div><label>Currency Symbol</label><select id="setCurrency"><option>$</option><option>&euro;</option><option>&pound;</option></select></div>
+<div><label>Year</label><input id="setYear" type="number" step="1"></div>
+<div><label>Budget Period</label><select id="setPeriod"><option>Weekly</option><option>Biweekly</option><option>Monthly</option><option>By Paycheck</option></select></div>
+<div><label>Period Start</label><input id="setStart" type="date"></div>
+<div><label>Period End</label><input id="setEnd" type="date"></div>
+<div><label>Starting Balance</label><input id="setStarting" type="number" step="0.01" min="0"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="saveSettings()">Save Settings</button></div>
+</div>
+<h2>Category Budgets</h2>
+<div class="form" id="budgetForm"></div>
+<h2>Your Data &mdash; Backup &amp; Export</h2>
+<div class="card">
+<p style="font-size:14px">Your data is stored in this browser only. It does <b>not</b> sync between devices, and there is no account or cloud. Use Export to save a file, and Import to move your planner to another device.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<button class="btn" onclick="exportJSON()">Export Backup (.json)</button>
+<button class="btn" onclick="exportXLSX()">Export Excel (.xlsx)</button>
+<select id="csvSection" style="max-width:220px">
+<option value="tasks">Tasks — CSV</option>
+<option value="habits">Habits — CSV</option>
+<option value="transactions">Transactions — CSV</option>
+<option value="bills">Bills — CSV</option>
+<option value="savings">Savings — CSV</option>
+<option value="debt">Debt — CSV</option>
+<option value="goals">Goals — CSV</option>
+<option value="journal">Journal — CSV</option>
+<option value="meals">Meals — CSV</option>
+<option value="books">Books — CSV</option>
+<option value="trips">Trips — CSV</option>
+</select>
+<button class="btn" onclick="exportCSV()">Export CSV</button>
+<button class="btn ghost" onclick="document.getElementById('importFile').click()">Import Backup</button>
+<input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importData(event)">
+<button class="btn ghost" onclick="resetSample()">Reset to Sample Data</button>
+<button class="btn danger" onclick="clearAll()">Clear All (Blank)</button>
+</div>
+<p class="note">Excel export is a real .xlsx file — it opens in Excel, Google Sheets and LibreOffice. CSV exports open in Excel too. The JSON backup restores everything, including tasks, habits and goals.</p>
+</div>
+<h2>Add to Home Screen</h2>
+<div class="card"><p style="font-size:14px"><b>iPhone:</b> open this file in Safari &rarr; Share &rarr; Add to Home Screen.<br><b>Android:</b> open in Chrome &rarr; menu &middot;&middot;&middot; &rarr; Add to Home screen.<br>It then opens like an app, and works offline.</p></div>
+</section>
+
+<!-- HELP -->
+<section class="page" id="page-help">
+<h2>Help / FAQ</h2>
+<div id="faq"></div>
+<p class="note">Questions? Message us on Etsy &mdash; DigiPilotByWaqas. Thank you for using the ADHD Life Planner!</p>
+</section>
+
+<p class="footer">ADHD Life Planner App &middot; DigiPilotByWaqas &middot; Works offline &middot; No bank sync &middot; No account &middot; No cloud sync</p>
+</div>
+<script>
+/* =====================================================================
+   Shared exporter for DigiPilotByWaqas HTML apps — JSON backup, CSV and
+   REAL .xlsx export. Pure JavaScript, no libraries, no internet.
+   Paste this whole <script> block into the app's HTML file.
+
+   Usage in the app:
+     downloadBackupJSON(state, "My_Planner_Backup.json")
+     downloadCSV(rowsFromObjects(state.tasks), "Tasks.csv")
+     downloadXLSX([
+       { name: "Tasks",       rows: rowsFromObjects(state.tasks) },
+       { name: "Budget",      rows: rowsFromObjects(state.transactions) },
+       { name: "Bills",       rows: rowsFromObjects(state.bills) },
+     ], "My_Planner.xlsx")
+
+   rowsFromObjects(arr) turns an array of plain objects into a 2D array:
+   first row = column headers (union of keys, in first-seen order),
+   values kept as numbers when they are numbers, else strings.
+   buildXLSXBlob(sheets) returns a Blob of a genuine .xlsx file
+   (ZIP with stored entries, inline strings, bold header row) that
+   opens in Excel, LibreOffice and Google Sheets.
+   ===================================================================== */
+
+function __dl(filename, blob) {
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+function __escXml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
+
+function __escCsv(v) {
+  var s = String(v == null ? "" : v);
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+/* Turn [{a:1,b:"x"}, ...] into [["a","b"],[1,"x"],...] */
+function rowsFromObjects(arr) {
+  if (!arr || !arr.length) return [["(empty)"]];
+  var keys = [];
+  arr.forEach(function (o) {
+    Object.keys(o || {}).forEach(function (k) { if (keys.indexOf(k) === -1) keys.push(k); });
+  });
+  var rows = [keys.slice()];
+  arr.forEach(function (o) {
+    rows.push(keys.map(function (k) {
+      var v = o ? o[k] : "";
+      if (v === true) return "Yes";
+      if (v === false) return "No";
+      return (v == null ? "" : v);
+    }));
+  });
+  return rows;
+}
+
+function buildCSVText(rows) {
+  return rows.map(function (r) { return r.map(__escCsv).join(","); }).join("\r\n") + "\r\n";
+}
+
+function downloadCSV(rows, filename) {
+  __dl(filename, new Blob(["\uFEFF" + buildCSVText(rows)], { type: "text/csv;charset=utf-8" }));
+}
+
+function downloadBackupJSON(state, filename) {
+  __dl(filename, new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+}
+
+/* ---------------- CRC32 + stored (uncompressed) ZIP ---------------- */
+var __CRC_TABLE = (function () {
+  var t = [], c, n, k;
+  for (n = 0; n < 256; n++) {
+    c = n;
+    for (k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function __crc32(u8) {
+  var c = 0xFFFFFFFF, i;
+  for (i = 0; i < u8.length; i++) c = __CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function __u8(str) { return new TextEncoder().encode(str); }
+
+function __zipStore(files) {
+  /* files: [{name, data: string|Uint8Array}] -> Blob (ZIP, method 0 = stored) */
+  var parts = [], central = [], offset = 0, i, f, data, crc, nameBytes;
+  var now = new Date();
+  var dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() >> 1) & 31);
+  var dosDate = (((now.getFullYear() - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+  function u16(n) { return new Uint8Array([n & 255, (n >> 8) & 255]); }
+  function u32(n) { return new Uint8Array([n & 255, (n >> 8) & 255, (n >> 16) & 255, (n >> 24) & 255]); }
+  function concat(list) {
+    var len = 0, out, o = 0;
+    list.forEach(function (p) { len += p.length; });
+    out = new Uint8Array(len);
+    list.forEach(function (p) { out.set(p, o); o += p.length; });
+    return out;
+  }
+  for (i = 0; i < files.length; i++) {
+    f = files[i];
+    data = (typeof f.data === "string") ? __u8(f.data) : f.data;
+    crc = __crc32(data);
+    nameBytes = __u8(f.name);
+    parts.push(concat([u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(dosTime), u16(dosDate),
+      u32(crc), u32(data.length), u32(data.length), u16(nameBytes.length), u16(0), nameBytes, data]));
+    central.push(concat([u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(dosTime), u16(dosDate),
+      u32(crc), u32(data.length), u32(data.length), u16(nameBytes.length), u16(0), u16(0), u16(0), u16(0),
+      u32(0), u32(offset), nameBytes]));
+    offset += parts[parts.length - 1].length;
+  }
+  var cdStart = offset, cd = concat(central);
+  parts.push(cd);
+  parts.push(concat([u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length),
+    u32(cd.length), u32(cdStart), u16(0)]));
+  return new Blob([concat(parts)], { type: "application/zip" });
+}
+
+/* ---------------- XLSX ---------------- */
+function __colLetter(n) {
+  var s = "";
+  while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+  return s;
+}
+
+function __cleanSheetName(name) {
+  var n = String(name || "Sheet").replace(/[\[\]\:\*\?\/\\]/g, " ").trim() || "Sheet";
+  if (n.length > 31) n = n.slice(0, 31);
+  return n;
+}
+
+function __sheetXml(rows) {
+  var ncols = 0, r, c, widths = [];
+  rows.forEach(function (row) { ncols = Math.max(ncols, row.length); });
+  for (c = 0; c < ncols; c++) widths.push(10);
+  rows.forEach(function (row) {
+    row.forEach(function (v, i) {
+      var len = String(v == null ? "" : v).length + 2;
+      if (len > widths[i]) widths[i] = Math.min(40, len);
+    });
+  });
+  var cols = "<cols>" + widths.map(function (w, i) {
+    return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>';
+  }).join("") + "</cols>";
+  var body = "";
+  rows.forEach(function (row, ri) {
+    body += '<row r="' + (ri + 1) + '">';
+    row.forEach(function (v, ci) {
+      var ref = __colLetter(ci + 1) + (ri + 1);
+      var style = (ri === 0) ? ' s="1"' : "";
+      if (typeof v === "number" && isFinite(v)) {
+        body += '<c r="' + ref + '"' + style + '><v>' + v + "</v></c>";
+      } else {
+        body += '<c r="' + ref + '"' + style + ' t="inlineStr"><is><t>' + __escXml(v) + "</t></is></c>";
+      }
+    });
+    body += "</row>";
+  });
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    cols + '<sheetData>' + body + "</sheetData></worksheet>";
+}
+
+function buildXLSXBlob(sheets) {
+  /* sheets: [{name, rows: [[cell,...],...]}] -> Blob (real .xlsx) */
+  var clean = sheets.map(function (s, i) {
+    return { name: __cleanSheetName(s.name || ("Sheet" + (i + 1))), rows: s.rows || [["(empty)"]] };
+  });
+  var seen = {};
+  clean.forEach(function (s) {
+    var base = s.name, n = 2;
+    while (seen[s.name]) { s.name = base.slice(0, 28) + " " + n; n++; }
+    seen[s.name] = true;
+  });
+  var files = [];
+  files.push({
+    name: "[Content_Types].xml",
+    data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      clean.map(function (s, i) {
+        return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+      }).join("") +
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'
+  });
+  files.push({
+    name: "_rels/.rels",
+    data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'
+  });
+  files.push({
+    name: "xl/workbook.xml",
+    data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+      clean.map(function (s, i) {
+        return '<sheet name="' + __escXml(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>';
+      }).join("") + "</sheets></workbook>"
+  });
+  files.push({
+    name: "xl/_rels/workbook.xml.rels",
+    data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      clean.map(function (s, i) {
+        return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>';
+      }).join("") +
+      '<Relationship Id="rId' + (clean.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'
+  });
+  files.push({
+    name: "xl/styles.xml",
+    data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<fonts><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>' +
+      '<fills><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>' +
+      '<borders><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+      '<cellStyleXfs><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+      '<cellXfs><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+      '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>' +
+      '<cellStyles><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+  });
+  clean.forEach(function (s, i) {
+    files.push({ name: "xl/worksheets/sheet" + (i + 1) + ".xml", data: __sheetXml(s.rows) });
+  });
+  var zip = __zipStore(files);
+  return new Blob([zip], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+
+function downloadXLSX(sheets, filename) {
+  __dl(filename, buildXLSXBlob(sheets));
+}
+
+</script>
+
+<script>
+var EXP_CATS=["Food","Dining","Transport","Shopping","Health","Entertainment","Housing","Utilities","Other"];
+var SAMPLE={
+ settings:{name:"Emma",currency:"$",year:2027,period:"Monthly",start:"2027-01-01",end:"2027-01-31",startingBalance:500},
+ budgets:{Food:550,Dining:200,Transport:150,Shopping:250,Health:100,Entertainment:100},
+ income:[
+  {source:"Salary",desc:"Monthly Salary",date:"2027-01-01",amount:4000,notes:"Paid monthly"},
+  {source:"Freelance",desc:"Design Project",date:"2027-01-15",amount:600,notes:""},
+  {source:"Side Hustle",desc:"Weekend Market Stall",date:"2027-01-20",amount:300,notes:""}],
+ transactions:[
+  {date:"2027-01-03",cat:"Food",desc:"Groceries - Supermarket",amount:180,type:"Expense"},
+  {date:"2027-01-05",cat:"Dining",desc:"Dinner with friends",amount:75,type:"Expense"},
+  {date:"2027-01-07",cat:"Transport",desc:"Bus pass top-up",amount:60,type:"Expense"},
+  {date:"2027-01-09",cat:"Shopping",desc:"Winter jacket",amount:140,type:"Expense"},
+  {date:"2027-01-10",cat:"Food",desc:"Groceries - Weekly shop",amount:150,type:"Expense"},
+  {date:"2027-01-12",cat:"Dining",desc:"Lunch out",amount:60,type:"Expense"},
+  {date:"2027-01-14",cat:"Health",desc:"Pharmacy",amount:90,type:"Expense"},
+  {date:"2027-01-17",cat:"Food",desc:"Groceries - Weekly shop",amount:110,type:"Expense"},
+  {date:"2027-01-19",cat:"Dining",desc:"Coffee & brunch",amount:45,type:"Expense"},
+  {date:"2027-01-21",cat:"Transport",desc:"Fuel",amount:60,type:"Expense"},
+  {date:"2027-01-24",cat:"Food",desc:"Groceries - Weekly shop",amount:80,type:"Expense"},
+  {date:"2027-01-26",cat:"Shopping",desc:"Home bits",amount:100,type:"Expense"},
+  {date:"2027-01-28",cat:"Entertainment",desc:"Cinema tickets",amount:80,type:"Expense"}],
+ bills:[
+  {name:"Rent",cat:"Housing",amount:1200,date:"2027-01-01",status:"Paid"},
+  {name:"Electricity",cat:"Utilities",amount:120,date:"2027-01-10",status:"Paid"},
+  {name:"Internet",cat:"Subscriptions",amount:65,date:"2027-01-15",status:"Paid"},
+  {name:"Mobile",cat:"Utilities",amount:50,date:"2027-01-18",status:"Unpaid"},
+  {name:"Netflix",cat:"Subscriptions",amount:15,date:"2027-01-20",status:"Paid"},
+  {name:"Gym",cat:"Subscriptions",amount:40,date:"2027-01-25",status:"Unpaid"}],
+ savings:[
+  {goal:"Emergency Fund",target:1000,saved:300},
+  {goal:"Vacation",target:800,saved:200},
+  {goal:"Christmas",target:500,saved:100}],
+ debt:[
+  {name:"Credit Card",balance:1200,payment:250},
+  {name:"Car Loan",balance:8000,payment:350}],
+ tasks:[
+  {title:"Finish budget review",top3:true,done:false,date:"2027-01-31"},
+  {title:"Call the dentist",top3:true,done:true,date:"2027-01-28"},
+  {title:"Buy birthday gift for Mum",top3:true,done:false,date:"2027-01-30"},
+  {title:"Water the plants",top3:false,done:false,date:"2027-01-31"},
+  {title:"30-min walk",top3:false,done:true,date:"2027-01-31"},
+  {title:"Read 20 pages",top3:false,done:false,date:"2027-01-31"}],
+ projects:[
+  {name:"Plan Mum's birthday",progress:60},
+  {name:"Spring declutter",progress:25}],
+ brainDump:["Book dentist appointment","Fix bike tyre","Reply to Sara's message"],
+ countdowns:[
+  {label:"Paris trip",date:"2027-03-15"},
+  {label:"Summer holiday",date:"2027-06-01"}],
+ habits:[
+  {name:"Drink water",done:6,target:7},
+  {name:"Morning walk",done:5,target:7},
+  {name:"Read",done:4,target:7},
+  {name:"No-spend day",done:3,target:7}],
+ routinesMorning:[
+  {step:"Make bed",done:true},{step:"Drink a glass of water",done:true},
+  {step:"10-min stretch",done:false},{step:"Plan top 3",done:true}],
+ routinesEvening:[
+  {step:"Tidy desk",done:false},{step:"Lay out tomorrow's clothes",done:false},
+  {step:"Journal 5 minutes",done:true},{step:"Lights out by 11 pm",done:false}],
+ meals:[
+  {day:"Monday",meal:"Pasta with tomato sauce"},
+  {day:"Tuesday",meal:"Chicken stir-fry"},
+  {day:"Wednesday",meal:"Soup and bread"},
+  {day:"Thursday",meal:"Salmon and rice"},
+  {day:"Friday",meal:"Homemade pizza"},
+  {day:"Saturday",meal:"Roast vegetables"},
+  {day:"Sunday",meal:"Leftovers / takeaway"}],
+ grocery:[
+  {item:"Milk",checked:true},{item:"Bread",checked:true},
+  {item:"Chicken",checked:false},{item:"Spinach",checked:false},{item:"Rice",checked:false}],
+ sleep:[
+  {date:"2027-01-27",hours:7.5},{date:"2027-01-28",hours:7.0},
+  {date:"2027-01-29",hours:7.5},{date:"2027-01-30",hours:7.0},
+  {date:"2027-01-31",hours:7.7}],
+ meds:[
+  {name:"Vitamin D",time:"Morning",taken:true},
+  {name:"Magnesium",time:"Evening",taken:false}],
+ fitness:[
+  {date:"2027-01-28",activity:"30-min walk",mins:30},
+  {date:"2027-01-30",activity:"Yoga",mins:20}],
+ water:{goal:8,drunk:6},
+ moodToday:{energy:4,word:"Calm"},
+ moodLog:[
+  {date:"2027-01-28",mood:"Calm",energy:4},
+  {date:"2027-01-29",mood:"Tired",energy:3},
+  {date:"2027-01-30",mood:"Happy",energy:4},
+  {date:"2027-01-31",mood:"Calm",energy:4}],
+ journal:[
+  {date:"2027-01-28",title:"A quiet Thursday",text:"Finished the budget review and felt lighter. Small steps count."},
+  {date:"2027-01-30",title:"Walk in the sun",text:"Thirty minutes outside changed the whole afternoon."}],
+ gratitude:["Warm coffee in the morning","A walk in the sun","Mum's phone call"],
+ dopamine:["Make a cup of tea","10-minute walk","Favourite song","Stretch at the desk"],
+ goals:[
+  {name:"Emergency fund",target:1000,saved:300,unit:"$",steps:[{label:"Save first $250",done:true},{label:"Save $500",done:false},{label:"Reach $1,000",done:false}]},
+  {name:"Read 12 books",target:12,saved:2,unit:"books",steps:[{label:"Finish book 1",done:true},{label:"Finish book 2",done:true},{label:"Finish book 6",done:false}]},
+  {name:"Run 5K",target:100,saved:40,unit:"%",steps:[{label:"Run 1K without stopping",done:true},{label:"Run 3K",done:false},{label:"Run 5K",done:false}]}],
+ vision:["Calm mornings","Debt-free by next year","Paris in March","A healthy body","Read 12 books"],
+ people:[
+  {name:"Mum",relation:"Mother",birthday:"2027-01-14",note:"Calls every Sunday"},
+  {name:"Sara",relation:"Best friend",birthday:"2027-01-22",note:"Book club together"},
+  {name:"Dan",relation:"Brother",birthday:"2027-03-05",note:"Lives in Manchester"}],
+ gifts:[
+  {forWhom:"Mum",idea:"Handmade scarf",price:25,status:"Bought"},
+  {forWhom:"Sara",idea:"A good novel",price:18,status:"Idea"},
+  {forWhom:"Dan",idea:"Running socks",price:15,status:"Idea"}],
+ cleaning:[
+  {task:"Vacuum living room",freq:"Weekly",done:true},
+  {task:"Clean bathroom",freq:"Weekly",done:false},
+  {task:"Change bed sheets",freq:"Weekly",done:true},
+  {task:"Deep clean kitchen",freq:"Monthly",done:false}],
+ chores:[
+  {task:"Take out recycling",who:"Emma",done:true},
+  {task:"Water the plants",who:"Emma",done:false},
+  {task:"Hoover stairs",who:"Dan",done:false}],
+ inventory:[
+  {item:"Spare light bulbs",qty:4,location:"Hall cupboard"},
+  {item:"First aid kit",qty:1,location:"Bathroom"},
+  {item:"Batteries AA",qty:8,location:"Kitchen drawer"}],
+ books:[
+  {title:"Atomic Habits",author:"James Clear",status:"Reading",progress:45},
+  {title:"The Midnight Library",author:"Matt Haig",status:"Reading",progress:20},
+  {title:"The Hobbit",author:"J.R.R. Tolkien",status:"Finished",progress:100}],
+ courses:[
+  {name:"Watercolour basics",progress:60},
+  {name:"French for beginners",progress:15}],
+ ideas:["Start a herb garden","Learn basic French","Try sourdough baking"],
+ trips:[
+  {name:"Paris",when:"March 2027",status:"Planned",notes:"3 days — flights booked, hotel to book"},
+  {name:"Lake District weekend",when:"June 2027",status:"Idea",notes:"Cottage with Sara"}],
+ packing:[
+  {item:"Passport",packed:true},{item:"Camera",packed:false},
+  {item:"Walking shoes",packed:false},{item:"Charger",packed:true}],
+ bucket:["See the Northern Lights","Learn to swim","Bake sourdough","Visit Japan","Run a 5K"],
+ sideHustle:[
+  {name:"Weekend market stall",income:300,note:"Saturdays"},
+  {name:"Freelance design",income:600,note:"2 projects in January"}],
+ incomeStreams:[
+  {source:"Salary",amount:4000},{source:"Freelance",amount:600},{source:"Side Hustle",amount:300}]
+};
+var KEY="adhdLifePlannerApp.v1";
+var state;
+try{var raw=localStorage.getItem(KEY);state=raw?JSON.parse(raw):JSON.parse(JSON.stringify(SAMPLE));}catch(e){state=JSON.parse(JSON.stringify(SAMPLE));}
+var theme=localStorage.getItem("adhdLifePlannerApp.theme")||"sage";
+function money(n){var c=(state&&state.settings?state.settings.currency:"$");return c+Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function sum(arr,fn){return arr.reduce(function(a,x){return a+(fn(x)||0);},0);}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function monthName(iso){var m=["January","February","March","April","May","June","July","August","September","October","November","December"];var d=new Date(iso+"T00:00:00");return m[d.getMonth()]||"";}
+function todayISO(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+function totals(){
+ var t={};
+ t.income=sum(state.income,function(x){return x.amount;});
+ t.bills=sum(state.bills,function(x){return x.amount;});
+ t.billsPaid=state.bills.filter(function(x){return x.status==="Paid";}).length;
+ t.billsUnpaid=state.bills.filter(function(x){return x.status!=="Paid";}).length;
+ t.unpaidSum=sum(state.bills.filter(function(x){return x.status!=="Paid";}),function(x){return x.amount;});
+ t.expenses=sum(state.transactions.filter(function(x){return x.type==="Expense";}),function(x){return x.amount;});
+ t.savings=sum(state.savings,function(x){return x.saved;});
+ t.debt=sum(state.debt,function(x){return x.payment;});
+ t.left=t.income-t.bills-t.expenses-t.savings-t.debt;
+ t.cash=state.settings.startingBalance+t.left;
+ t.rate=t.income? t.savings/t.income*100:0;
+ t.cat={}; EXP_CATS.forEach(function(c){t.cat[c]=0;});
+ state.transactions.forEach(function(x){if(x.type==="Expense"){if(!(x.cat in t.cat))t.cat[x.cat]=0;t.cat[x.cat]+=x.amount;}});
+ t.tasksDone=state.tasks.filter(function(x){return x.done;}).length;
+ t.habitsDone=sum(state.habits,function(x){return x.done;});
+ t.habitsTarget=sum(state.habits,function(x){return x.target;});
+ return t;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+ var n=document.getElementById("savedNote"); if(n)n.textContent="Saved on this device \u2713";}
+function showPage(p){
+ document.querySelectorAll(".page").forEach(function(s){s.classList.remove("active");});
+ document.getElementById("page-"+p).classList.add("active");
+ document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.toggle("active",b.dataset.page===p);});
+ window.scrollTo({top:0});
+}
+function setTheme(th){
+ theme=th; document.documentElement.setAttribute("data-theme",th);
+ try{localStorage.setItem("adhdLifePlannerApp.theme",th);}catch(e){}
+ document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.classList.toggle("active",b.dataset.themeBtn===th);});
+}
+function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;}
+function sleepAvg(){
+ if(!state.sleep.length)return 0;
+ return sum(state.sleep,function(x){return x.hours;})/state.sleep.length;
+}
+function sleepFmt(h){var hh=Math.floor(h),mm=Math.round((h-hh)*60);return hh+"h "+(mm<10?"0":"")+mm+"m";}
+function renderAll(){
+ var t=totals(),s=state.settings;
+ document.getElementById("hdrSub").textContent=s.name+" \u00b7 "+monthName(s.start)+" "+s.year+" \u00b7 Works offline \u2014 no account, no sync, no subscription";
+ var hero=document.getElementById("safeHero");
+ hero.classList.toggle("over",t.left<0);
+ document.getElementById("heroLeft").textContent=money(t.left);
+ document.getElementById("heroSub").textContent="Income \u2212 Bills \u2212 Expenses \u2212 Savings \u2212 Debt \u00b7 "+monthName(s.start)+" "+s.year;
+ renderHome(t);renderPlan();renderMoney(t);renderWellness();renderMind();renderGoals();renderPeople();renderHousehold();renderLearn();renderExplore();renderCareer();renderSettingsForm();renderFaq();
+}
+function renderHome(t){
+ document.getElementById("homeKpis").innerHTML=[
+  ["Total Income",money(t.income),"Salary + freelance + side hustle",""],
+  ["Total Expenses",money(t.expenses),state.transactions.length+" transactions",""],
+  ["Left to Spend",money(t.left),"Safe to spend this month","pink"],
+  ["Bills Unpaid",money(t.unpaidSum),t.billsUnpaid+" of "+state.bills.length+" bills","yellow"],
+  ["Tasks Done",t.tasksDone+" / "+state.tasks.length,"Ticked off today",""],
+  ["Habits This Week",t.habitsDone+" / "+t.habitsTarget,"Across "+state.habits.length+" habits","mint"]
+ ].map(function(k){return '<div class="card '+k[3]+'"><h3>'+k[0]+'</h3><div class="v">'+k[1]+'</div><div class="n">'+k[2]+'</div></div>';}).join("");
+ var top3=state.tasks.filter(function(x){return x.top3;});
+ document.getElementById("top3List").innerHTML=top3.length? top3.map(function(x){
+  var i=state.tasks.indexOf(x);
+  return '<label class="checkrow"><input type="checkbox" '+(x.done?"checked":"")+' onchange="toggleTask('+i+')"><span class="'+(x.done?"done":"")+'">'+esc(x.title)+'</span></label>';}).join(""):"<p class='note'>No Top 3 yet — star tasks in Plan.</p>";
+ var words=["Low","Okay","Good","Great","Amazing"];
+ document.getElementById("moodBtns").innerHTML=[1,2,3,4,5].map(function(n){
+  return '<button class="mood-btn'+(state.moodToday.energy===n?" active":"")+'" onclick="setMoodEnergy('+n+')">'+n+'<br>'+words[n-1]+'</button>';}).join("");
+ document.getElementById("moodNote").textContent="Today: "+state.moodToday.word+" — energy "+state.moodToday.energy+" / 5.";
+ document.getElementById("moodWord").value=state.moodToday.word;
+ var unpaid=state.bills.filter(function(x){return x.status!=="Paid";});
+ document.getElementById("homeBills").innerHTML=unpaid.length? '<table><thead><tr><th>Bill</th><th>Due</th><th>Amount</th><th>Status</th></tr></thead><tbody>'+
+  unpaid.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+esc(x.date)+'</td><td>'+money(x.amount)+'</td><td><span class="badge unpaid">'+esc(x.status)+'</span></td></tr>';}).join("")+'</tbody></table>' : "<p class='note'>All bills paid. Nice work.</p>";
+ document.getElementById("waterVal").textContent=state.water.drunk+" / "+state.water.goal+" glasses";
+ document.getElementById("sleepVal").textContent=sleepFmt(sleepAvg());
+}
+function setMoodEnergy(n){state.moodToday.energy=n;save();renderAll();}
+function logMood(){
+ state.moodToday.word=document.getElementById("moodWord").value;
+ var d=todayISO(),ex=null;
+ state.moodLog.forEach(function(m){if(m.date===d)ex=m;});
+ if(ex){ex.mood=state.moodToday.word;ex.energy=state.moodToday.energy;}
+ else{state.moodLog.push({date:d,mood:state.moodToday.word,energy:state.moodToday.energy});}
+ save();renderAll();
+}
+function chgWater(d){state.water.drunk=Math.max(0,Math.min(state.water.goal,state.water.drunk+d));save();renderAll();}
+function renderPlan(){
+ document.getElementById("taskList").innerHTML=state.tasks.length? '<div class="card">'+state.tasks.map(function(x,i){
+  return '<div class="checkrow"><input type="checkbox" '+(x.done?"checked":"")+' onchange="toggleTask('+i+')"><span class="'+(x.done?"done":"")+'" style="flex:1">'+esc(x.title)+'</span><span style="color:var(--muted);font-size:13px">'+esc(x.date)+'</span><button class="btn '+(x.top3?"":"ghost")+' small" onclick="toggleTop3('+i+')" title="Top 3">'+(x.top3?"\u2605 Top 3":"\u2606 Top 3")+'</button><button class="btn ghost small" onclick="delTask('+i+')">Delete</button></div>';}).join("")+'</div>' : "<p class='note'>No tasks yet.</p>";
+ document.getElementById("dumpList").innerHTML=state.brainDump.length? state.brainDump.map(function(x,i){
+  return '<div class="checkrow"><span style="flex:1">'+esc(x)+'</span><button class="btn ghost small" onclick="delDump('+i+')">Done / Delete</button></div>';}).join("") : "<p class='note'>Inbox clear. Your head is clear too.</p>";
+ document.getElementById("projectList").innerHTML=state.projects.map(function(p,i){
+  return '<div class="card" style="margin-bottom:10px"><div class="progress-label"><span><b>'+esc(p.name)+'</b></span><span>'+p.progress+'%</span></div><div class="bar"><div style="width:'+p.progress+'%"></div></div></div>';}).join("")||"<p class='note'>No projects yet.</p>";
+ var now=new Date(); now.setHours(0,0,0,0);
+ document.getElementById("countdownList").innerHTML=state.countdowns.map(function(c){
+  var d=new Date(c.date+"T00:00:00"); var days=Math.round((d-now)/86400000);
+  var label=days>0? days+" days to go" : days===0? "Today!" : Math.abs(days)+" days ago";
+  return '<div class="card" style="margin-bottom:10px"><div class="progress-label"><span><b>'+esc(c.label)+'</b> &middot; '+esc(c.date)+'</span><span>'+label+'</span></div></div>';}).join("");
+ drawTimer();
+}
+function toggleTask(i){state.tasks[i].done=!state.tasks[i].done;save();renderAll();}
+function toggleTop3(i){state.tasks[i].top3=!state.tasks[i].top3;save();renderAll();}
+function addTask(){var v=document.getElementById("taskTitle").value.trim();if(!v){alert("Please enter a task.");return;}
+ state.tasks.push({title:v,top3:document.getElementById("taskTop3").checked,done:false,date:document.getElementById("taskDate").value||state.settings.start});
+ document.getElementById("taskTitle").value="";document.getElementById("taskTop3").checked=false;save();renderAll();}
+function delTask(i){state.tasks.splice(i,1);save();renderAll();}
+function addDump(){var v=document.getElementById("dumpText").value.trim();if(!v)return;
+ state.brainDump.push(v);document.getElementById("dumpText").value="";save();renderAll();}
+function delDump(i){state.brainDump.splice(i,1);save();renderAll();}
+var timerSecs=1500,timerId=null;
+function fmtTimer(s){var m=Math.floor(s/60),ss=s%60;return (m<10?"0":"")+m+":"+(ss<10?"0":"")+ss;}
+function drawTimer(){var el=document.getElementById("timerText");if(el)el.textContent=fmtTimer(timerSecs);}
+function startTimer(){if(timerId)return;timerId=setInterval(function(){if(timerSecs>0){timerSecs--;drawTimer();}else{pauseTimer();alert("Focus block done — take a break!");}},1000);}
+function pauseTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+function resetTimer(){pauseTimer();timerSecs=1500;drawTimer();}
+function renderMoney(t){
+ document.getElementById("moneyKpis").innerHTML=[
+  ["Total Income",money(t.income),"Salary + freelance + side hustle",""],
+  ["Total Bills",money(t.bills),"Rent, utilities, subscriptions",""],
+  ["Total Expenses",money(t.expenses),"From Transactions",""],
+  ["Total Savings",money(t.savings),"Saved towards your goals","mint"],
+  ["Debt Payments",money(t.debt),"Paid this period",""],
+  ["Left to Spend",money(t.left),"Income minus everything","pink"],
+  ["Savings Rate",t.rate.toFixed(1)+"%","Savings \u00f7 Income",""],
+  ["Cash Available",money(t.cash),"Starting balance + Left to Spend","yellow"],
+  ["Starting Balance",money(state.settings.startingBalance),"From Settings",""]
+ ].map(function(k){return '<div class="card '+k[3]+'"><h3>'+k[0]+'</h3><div class="v'+(k[0]==="Left to Spend"&&t.left<0?" neg":"")+'">'+k[1]+'</div><div class="n">'+k[2]+'</div></div>';}).join("");
+ document.getElementById("budgetBars").innerHTML=Object.keys(state.budgets).map(function(c){
+  var a=t.cat[c]||0,b=state.budgets[c]||0,pct=b?Math.min(100,a/b*100):0,over=a>b;
+  return '<div class="card" style="margin-bottom:10px"><div class="progress-label"><span><b>'+esc(c)+'</b> &middot; '+money(a)+' of '+money(b)+'</span><span class="badge '+(over?"over":"ok")+'">'+(over?"Over by "+money(a-b):Math.round(b? a/b*100:0)+"% used")+'</span></div><div class="bar"><div class="'+(over?"over":"")+'" style="width:'+pct+'%"></div></div></div>';}).join("");
+ document.getElementById("incomeTable").innerHTML='<table><thead><tr><th>Source</th><th>Description</th><th>Date</th><th>Amount</th><th></th></tr></thead><tbody>'+
+ state.income.map(function(x,i){return '<tr><td>'+esc(x.source)+'</td><td>'+esc(x.desc)+'</td><td>'+esc(x.date)+'</td><td>'+money(x.amount)+'</td><td><button class="btn ghost small" onclick="delIncome('+i+')">Delete</button></td></tr>';}).join("")+
+ '</tbody><tfoot><tr><td colspan="3">TOTAL INCOME</td><td>'+money(t.income)+'</td><td></td></tr></tfoot></table>';
+ var sel=document.getElementById("txCat");
+ if(sel.options.length===0){EXP_CATS.forEach(function(c){var o=document.createElement("option");o.textContent=c;sel.appendChild(o);});}
+ document.getElementById("txTable").innerHTML='<table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th>Type</th><th></th></tr></thead><tbody>'+
+ state.transactions.map(function(x,i){return '<tr><td>'+esc(x.date)+'</td><td>'+esc(x.cat)+'</td><td>'+esc(x.desc)+'</td><td>'+money(x.amount)+'</td><td>'+esc(x.type)+'</td><td><button class="btn ghost small" onclick="delTx('+i+')">Delete</button></td></tr>';}).join("")+
+ '</tbody><tfoot><tr><td colspan="3">TOTAL EXPENSES</td><td>'+money(t.expenses)+'</td><td colspan="2">'+state.transactions.length+' transactions</td></tr></tfoot></table>';
+ document.getElementById("billsTable").innerHTML='<table><thead><tr><th>Bill</th><th>Category</th><th>Amount</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>'+
+ state.bills.map(function(x,i){var cls=x.status==="Paid"?"paid":x.status==="Overdue"?"overdue":"unpaid";
+  return '<tr><td>'+esc(x.name)+'</td><td>'+esc(x.cat)+'</td><td>'+money(x.amount)+'</td><td>'+esc(x.date)+'</td><td><button class="badge '+cls+'" onclick="cycleBill('+i+')" title="Tap to change status">'+esc(x.status)+'</button></td><td><button class="btn ghost small" onclick="delBill('+i+')">Delete</button></td></tr>';}).join("")+
+ '</tbody><tfoot><tr><td colspan="2">TOTAL BILLS</td><td>'+money(t.bills)+'</td><td colspan="2">Still unpaid: '+money(t.unpaidSum)+'</td><td></td></tr></tfoot></table>';
+ document.getElementById("savingsList").innerHTML=state.savings.map(function(x,i){
+  var pct=x.target?Math.min(100,Math.round(x.saved/x.target*100)):0;
+  return '<div class="card" style="margin-bottom:10px"><div class="progress-label"><span><b>'+esc(x.goal)+'</b></span><span>'+money(x.saved)+' of '+money(x.target)+' &middot; '+pct+'%</span></div><div class="bar"><div style="width:'+pct+'%"></div></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input type="number" step="0.01" min="0" value="'+x.saved+'" style="max-width:160px" onchange="editSaving('+i+',\'saved\',this.value)" aria-label="Saved so far"><input type="number" step="0.01" min="0" value="'+x.target+'" style="max-width:160px" onchange="editSaving('+i+',\'target\',this.value)" aria-label="Target"><span style="font-size:13px;color:var(--muted);align-self:center">Remaining: '+money(Math.max(0,x.target-x.saved))+'</span><button class="btn ghost small" onclick="delSaving('+i+')">Delete</button></div></div>';}).join("")||"<p class='note'>No savings goals yet.</p>";
+ document.getElementById("debtTable").innerHTML='<table><thead><tr><th>Debt</th><th>Balance</th><th>Monthly Payment</th><th>Remaining After Payment</th><th></th></tr></thead><tbody>'+
+ state.debt.map(function(x,i){return '<tr><td>'+esc(x.name)+'</td><td>'+money(x.balance)+'</td><td>'+money(x.payment)+'</td><td>'+money(x.balance-x.payment)+'</td><td><button class="btn ghost small" onclick="delDebt('+i+')">Delete</button></td></tr>';}).join("")+
+ '</tbody><tfoot><tr><td>TOTAL</td><td>'+money(sum(state.debt,function(x){return x.balance;}))+'</td><td>'+money(t.debt)+'</td><td></td><td></td></tr></tfoot></table>';
+}
+function addIncome(){var a=num("inAmount");if(!a){alert("Please enter an amount.");return;}
+ state.income.push({source:document.getElementById("inSource").value,desc:document.getElementById("inDesc").value||"Income",date:document.getElementById("inDate").value||state.settings.start,amount:a,notes:""});
+ document.getElementById("inDesc").value="";document.getElementById("inAmount").value="";save();renderAll();}
+function delIncome(i){state.income.splice(i,1);save();renderAll();}
+function addTx(){var a=num("txAmount");if(!a){alert("Please enter an amount.");return;}
+ state.transactions.push({date:document.getElementById("txDate").value||state.settings.start,cat:document.getElementById("txCat").value,desc:document.getElementById("txDesc").value||"Expense",amount:a,type:document.getElementById("txType").value});
+ document.getElementById("txDesc").value="";document.getElementById("txAmount").value="";save();renderAll();}
+function delTx(i){state.transactions.splice(i,1);save();renderAll();}
+function addBill(){var a=num("billAmount");if(!a){alert("Please enter an amount.");return;}
+ state.bills.push({name:document.getElementById("billName").value||"Bill",cat:document.getElementById("billCat").value,amount:a,date:document.getElementById("billDate").value||state.settings.start,status:document.getElementById("billStatus").value});
+ document.getElementById("billName").value="";document.getElementById("billAmount").value="";save();renderAll();}
+function delBill(i){state.bills.splice(i,1);save();renderAll();}
+function cycleBill(i){var order=["Unpaid","Paid","Overdue"];state.bills[i].status=order[(order.indexOf(state.bills[i].status)+1)%3];save();renderAll();}
+function addSaving(){var t=num("savTarget");if(!document.getElementById("savGoal").value){alert("Please enter a goal name.");return;}
+ state.savings.push({goal:document.getElementById("savGoal").value,target:t,saved:num("savSaved")});
+ document.getElementById("savGoal").value="";document.getElementById("savTarget").value="";document.getElementById("savSaved").value="";save();renderAll();}
+function editSaving(i,f,v){var n=parseFloat(v);state.savings[i][f]=isNaN(n)?0:n;save();renderAll();}
+function delSaving(i){state.savings.splice(i,1);save();renderAll();}
+function addDebt(){var p=num("debtPayment");if(!document.getElementById("debtName").value){alert("Please enter a debt name.");return;}
+ state.debt.push({name:document.getElementById("debtName").value,balance:num("debtBalance"),payment:p});
+ document.getElementById("debtName").value="";document.getElementById("debtBalance").value="";document.getElementById("debtPayment").value="";save();renderAll();}
+function delDebt(i){state.debt.splice(i,1);save();renderAll();}
+function renderWellness(){
+ document.getElementById("habitList").innerHTML=state.habits.map(function(h,i){
+  var pct=h.target?Math.min(100,Math.round(h.done/h.target*100)):0;
+  return '<div class="card" style="margin-bottom:10px"><div class="progress-label"><span><b>'+esc(h.name)+'</b></span><span>'+h.done+' / '+h.target+' days &middot; '+pct+'%</span></div><div class="bar"><div style="width:'+pct+'%"></div></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn small" onclick="habitChg('+i+',1)">+ 1 day</button><button class="btn ghost small" onclick="habitChg('+i+',-1)">- 1 day</button></div></div>';}).join("");
+ function routineHtml(list,key){
+  return list.map(function(r,i){return '<label class="checkrow"><input type="checkbox" '+(r.done?"checked":"")+' onchange="toggleRoutine(\''+key+'\','+i+')"><span class="'+(r.done?"done":"")+'">'+esc(r.step)+'</span></label>';}).join("");
+ }
+ document.getElementById("routineMorning").innerHTML=routineHtml(state.routinesMorning,"routinesMorning");
+ document.getElementById("routineEvening").innerHTML=routineHtml(state.routinesEvening,"routinesEvening");
+ document.getElementById("mealTable").innerHTML='<table><thead><tr><th>Day</th><th>Dinner</th></tr></thead><tbody>'+
+ state.meals.map(function(m){return '<tr><td><b>'+esc(m.day)+'</b></td><td>'+esc(m.meal)+'</td></tr>';}).join("")+'</tbody></table>';
+ document.getElementById("groceryList").innerHTML=state.grocery.map(function(g,i){
+  return '<label class="checkrow"><input type="checkbox" '+(g.checked?"checked":"")+' onchange="toggleGrocery('+i+')"><span class="'+(g.checked?"done":"")+'">'+esc(g.item)+'</span></label>';}).join("");
+ document.getElementById("sleepTable").innerHTML='<table><thead><tr><th>Date</th><th>Hours</th></tr></thead><tbody>'+
+ state.sleep.map(function(x){return '<tr><td>'+esc(x.date)+'</td><td>'+x.hours+'h</td></tr>';}).join("")+
+ '</tbody><tfoot><tr><td>AVERAGE</td><td>'+sleepFmt(sleepAvg())+'</td></tr></tfoot></table>';
+ document.getElementById("medList").innerHTML='<div class="card">'+state.meds.map(function(m,i){
+  return '<label class="checkrow"><input type="checkbox" '+(m.taken?"checked":"")+' onchange="toggleMed('+i+')"><span class="'+(m.taken?"done":"")+'" style="flex:1">'+esc(m.name)+'</span><span style="color:var(--muted);font-size:13px">'+esc(m.time)+'</span></label>';}).join("")+'</div>';
+ document.getElementById("fitnessList").innerHTML=state.fitness.length? '<table><thead><tr><th>Date</th><th>Activity</th><th>Minutes</th></tr></thead><tbody>'+
+ state.fitness.map(function(x){return '<tr><td>'+esc(x.date)+'</td><td>'+esc(x.activity)+'</td><td>'+x.mins+'</td></tr>';}).join("")+'</tbody></table>' : "<p class='note'>No movement logged yet.</p>";
+}
+function habitChg(i,d){state.habits[i].done=Math.max(0,Math.min(state.habits[i].target,state.habits[i].done+d));save();renderAll();}
+function toggleRoutine(key,i){state[key][i].done=!state[key][i].done;save();renderAll();}
+function addGrocery(){var v=document.getElementById("groceryText").value.trim();if(!v)return;
+ state.grocery.push({item:v,checked:false});document.getElementById("groceryText").value="";save();renderAll();}
+function toggleGrocery(i){state.grocery[i].checked=!state.grocery[i].checked;save();renderAll();}
+function addSleep(){var h=parseFloat(document.getElementById("sleepHours").value);if(isNaN(h)||h<=0){alert("Please enter hours slept.");return;}
+ state.sleep.push({date:document.getElementById("sleepDate").value||state.settings.start,hours:h});
+ document.getElementById("sleepHours").value="";save();renderAll();}
+function toggleMed(i){state.meds[i].taken=!state.meds[i].taken;save();renderAll();}
+function addFitness(){var m=num("fitMins");if(!document.getElementById("fitAct").value){alert("Please enter an activity.");return;}
+ state.fitness.push({date:document.getElementById("fitDate").value||state.settings.start,activity:document.getElementById("fitAct").value,mins:m});
+ document.getElementById("fitAct").value="";document.getElementById("fitMins").value="";save();renderAll();}
+function renderMind(){
+ document.getElementById("moodTable").innerHTML='<table><thead><tr><th>Date</th><th>Mood</th><th>Energy / 5</th></tr></thead><tbody>'+
+ state.moodLog.map(function(m){return '<tr><td>'+esc(m.date)+'</td><td>'+esc(m.mood)+'</td><td>'+m.energy+'</td></tr>';}).join("")+'</tbody></table>';
+ document.getElementById("journalList").innerHTML=state.journal.map(function(j,i){
+  return '<div class="card" style="margin-bottom:10px"><div class="progress-label"><span><b>'+esc(j.title)+'</b></span><span style="color:var(--muted)">'+esc(j.date)+'</span></div><p style="margin-top:8px;font-size:14px">'+esc(j.text)+'</p><button class="btn ghost small" style="margin-top:8px" onclick="delJournal('+i+')">Delete</button></div>';}).join("")||"<p class='note'>No journal entries yet.</p>";
+ document.getElementById("gratitudeList").innerHTML=state.gratitude.map(function(g,i){
+  return '<div class="checkrow"><span style="flex:1">'+esc(g)+'</span><button class="btn ghost small" onclick="delGratitude('+i+')">Delete</button></div>';}).join("");
+ document.getElementById("dopamineList").innerHTML=state.dopamine.map(function(d){
+  return '<span class="chip">'+esc(d)+'</span>';}).join("");
+}
+function addJournal(){var t=document.getElementById("jTitle").value.trim();if(!t){alert("Please enter a title.");return;}
+ state.journal.push({date:todayISO(),title:t,text:document.getElementById("jText").value.trim()});
+ document.getElementById("jTitle").value="";document.getElementById("jText").value="";save();renderAll();}
+function delJournal(i){state.journal.splice(i,1);save();renderAll();}
+function addGratitude(){var v=document.getElementById("gratText").value.trim();if(!v)return;
+ state.gratitude.push(v);document.getElementById("gratText").value="";save();renderAll();}
+function delGratitude(i){state.gratitude.splice(i,1);save();renderAll();}
+function renderGoals(){
+ document.getElementById("visionBoard").innerHTML=state.vision.map(function(v){
+  return '<span class="chip">'+esc(v)+'</span>';}).join("");
+ document.getElementById("goalList").innerHTML=state.goals.map(function(g,i){
+  var pct=g.target?Math.min(100,Math.round(g.saved/g.target*100)):0;
+  var steps=(g.steps||[]).map(function(st,j){
+   return '<label class="checkrow"><input type="checkbox" '+(st.done?"checked":"")+' onchange="toggleGoalStep('+i+','+j+')"><span class="'+(st.done?"done":"")+'">'+esc(st.label)+'</span></label>';}).join("");
+  return '<div class="card" style="margin-bottom:12px"><div class="progress-label"><span><b>'+esc(g.name)+'</b></span><span>'+g.saved+' of '+g.target+' '+esc(g.unit)+' &middot; '+pct+'%</span></div><div class="bar"><div style="width:'+pct+'%"></div></div>'+steps+'<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input type="number" step="0.01" min="0" value="'+g.saved+'" style="max-width:160px" onchange="editGoalSaved('+i+',this.value)" aria-label="Saved so far"><button class="btn ghost small" onclick="delGoal('+i+')">Delete</button></div></div>';}).join("")||"<p class='note'>No goals yet.</p>";
+}
+function addVision(){var v=document.getElementById("visionText").value.trim();if(!v)return;
+ state.vision.push(v);document.getElementById("visionText").value="";save();renderAll();}
+function toggleGoalStep(i,j){state.goals[i].steps[j].done=!state.goals[i].steps[j].done;save();renderAll();}
+function editGoalSaved(i,v){var n=parseFloat(v);state.goals[i].saved=isNaN(n)?0:n;save();renderAll();}
+function addGoal(){var n=document.getElementById("goalName").value.trim();if(!n){alert("Please enter a goal.");return;}
+ state.goals.push({name:n,target:num("goalTarget"),saved:num("goalSaved"),unit:document.getElementById("goalUnit").value||"",steps:[]});
+ document.getElementById("goalName").value="";document.getElementById("goalTarget").value="";document.getElementById("goalSaved").value="";document.getElementById("goalUnit").value="";save();renderAll();}
+function delGoal(i){state.goals.splice(i,1);save();renderAll();}
+function renderPeople(){
+ document.getElementById("peopleTable").innerHTML='<table><thead><tr><th>Name</th><th>Relation</th><th>Birthday</th><th>Note</th></tr></thead><tbody>'+
+ state.people.map(function(p){return '<tr><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.relation)+'</td><td>'+esc(p.birthday)+'</td><td>'+esc(p.note)+'</td></tr>';}).join("")+'</tbody></table>';
+ var jan=state.people.filter(function(p){return p.birthday.indexOf("-01-")>=0;});
+ document.getElementById("birthdayList").innerHTML='<div class="card"><p style="font-size:15px"><b>'+jan.length+' birthdays in January:</b> '+jan.map(function(p){return esc(p.name)+' — '+esc(p.birthday);}).join(" &middot; ")+'</p><p class="note">All birthdays: '+state.people.map(function(p){return esc(p.name)+' ('+esc(p.birthday)+')';}).join(", ")+'</p></div>';
+ document.getElementById("giftTable").innerHTML='<table><thead><tr><th>For</th><th>Idea</th><th>Price</th><th>Status</th></tr></thead><tbody>'+
+ state.gifts.map(function(g){return '<tr><td>'+esc(g.forWhom)+'</td><td>'+esc(g.idea)+'</td><td>'+money(g.price)+'</td><td><span class="badge '+(g.status==="Bought"?"paid":"unpaid")+'">'+esc(g.status)+'</span></td></tr>';}).join("")+'</tbody></table>';
+}
+function addGift(){if(!document.getElementById("giftFor").value){alert("Please say who the gift is for.");return;}
+ state.gifts.push({forWhom:document.getElementById("giftFor").value,idea:document.getElementById("giftIdea").value||"Gift idea",price:num("giftPrice"),status:document.getElementById("giftStatus").value});
+ document.getElementById("giftFor").value="";document.getElementById("giftIdea").value="";document.getElementById("giftPrice").value="";save();renderAll();}
+function renderHousehold(){
+ function listHtml(list,key){
+  return list.map(function(x,i){return '<label class="checkrow"><input type="checkbox" '+(x.done?"checked":"")+' onchange="toggleHouse(\''+key+'\','+i+')"><span class="'+(x.done?"done":"")+'" style="flex:1">'+esc(x.task)+'</span><span style="color:var(--muted);font-size:13px">'+esc(x.freq||x.who||"")+'</span></label>';}).join("");
+ }
+ document.getElementById("cleaningList").innerHTML=listHtml(state.cleaning,"cleaning");
+ document.getElementById("choreList").innerHTML=listHtml(state.chores,"chores");
+ document.getElementById("inventoryTable").innerHTML='<table><thead><tr><th>Item</th><th>Qty</th><th>Where it lives</th></tr></thead><tbody>'+
+ state.inventory.map(function(x){return '<tr><td>'+esc(x.item)+'</td><td>'+x.qty+'</td><td>'+esc(x.location)+'</td></tr>';}).join("")+'</tbody></table>';
+}
+function toggleHouse(key,i){state[key][i].done=!state[key][i].done;save();renderAll();}
+function addInventory(){if(!document.getElementById("invItem").value){alert("Please enter an item.");return;}
+ state.inventory.push({item:document.getElementById("invItem").value,qty:num("invQty")||1,location:document.getElementById("invLoc").value||"Home"});
+ document.getElementById("invItem").value="";document.getElementById("invQty").value="";document.getElementById("invLoc").value="";save();renderAll();}
+function renderLearn(){
+ document.getElementById("bookList").innerHTML=state.books.map(function(b,i){
+  return '<div class="card" style="margin-bottom:10px"><div class="progress-label"><span><b>'+esc(b.title)+'</b> &middot; '+esc(b.author)+'</span><span class="badge '+(b.status==="Finished"?"paid":"unpaid")+'">'+esc(b.status)+' &middot; '+b.progress+'%</span></div><div class="bar"><div style="width:'+b.progress+'%"></div></div></div>';}).join("");
+ document.getElementById("courseList").innerHTML=state.courses.map(function(c){
+  return '<div class="card" style="margin-bottom:10px"><div class="progress-label"><span><b>'+esc(c.name)+'</b></span><span>'+c.progress+'%</span></div><div class="bar"><div style="width:'+c.progress+'%"></div></div></div>';}).join("");
+ document.getElementById("ideaList").innerHTML=state.ideas.map(function(x,i){
+  return '<div class="checkrow"><span style="flex:1">'+esc(x)+'</span><button class="btn ghost small" onclick="delIdea('+i+')">Delete</button></div>';}).join("");
+}
+function addBook(){if(!document.getElementById("bookTitle").value){alert("Please enter a book title.");return;}
+ state.books.push({title:document.getElementById("bookTitle").value,author:document.getElementById("bookAuthor").value||"",status:document.getElementById("bookStatus").value,progress:num("bookProg")||0});
+ document.getElementById("bookTitle").value="";document.getElementById("bookAuthor").value="";document.getElementById("bookProg").value="";save();renderAll();}
+function addIdea(){var v=document.getElementById("ideaText").value.trim();if(!v)return;
+ state.ideas.push(v);document.getElementById("ideaText").value="";save();renderAll();}
+function delIdea(i){state.ideas.splice(i,1);save();renderAll();}
+function renderExplore(){
+ document.getElementById("tripList").innerHTML=state.trips.map(function(tr){
+  return '<div class="card" style="margin-bottom:10px"><div class="progress-label"><span><b>'+esc(tr.name)+'</b> &middot; '+esc(tr.when)+'</span><span class="badge '+(tr.status==="Planned"?"paid":"unpaid")+'">'+esc(tr.status)+'</span></div><p style="margin-top:6px;font-size:14px;color:var(--muted)">'+esc(tr.notes)+'</p></div>';}).join("");
+ document.getElementById("packingList").innerHTML=state.packing.map(function(p,i){
+  return '<label class="checkrow"><input type="checkbox" '+(p.packed?"checked":"")+' onchange="togglePacking('+i+')"><span class="'+(p.packed?"done":"")+'">'+esc(p.item)+'</span></label>';}).join("");
+ document.getElementById("bucketList").innerHTML=state.bucket.map(function(b,i){
+  return '<div class="checkrow"><span style="flex:1">'+esc(b)+'</span><button class="btn ghost small" onclick="delBucket('+i+')">Delete</button></div>';}).join("");
+}
+function addTrip(){if(!document.getElementById("tripName").value){alert("Please enter a trip.");return;}
+ state.trips.push({name:document.getElementById("tripName").value,when:document.getElementById("tripWhen").value||"",status:document.getElementById("tripStatus").value,notes:document.getElementById("tripNotes").value||""});
+ document.getElementById("tripName").value="";document.getElementById("tripWhen").value="";document.getElementById("tripNotes").value="";save();renderAll();}
+function togglePacking(i){state.packing[i].packed=!state.packing[i].packed;save();renderAll();}
+function addPacking(){var v=document.getElementById("packText").value.trim();if(!v)return;
+ state.packing.push({item:v,packed:false});document.getElementById("packText").value="";save();renderAll();}
+function addBucket(){var v=document.getElementById("bucketText").value.trim();if(!v)return;
+ state.bucket.push(v);document.getElementById("bucketText").value="";save();renderAll();}
+function delBucket(i){state.bucket.splice(i,1);save();renderAll();}
+function renderCareer(){
+ document.getElementById("hustleTable").innerHTML='<table><thead><tr><th>Side hustle</th><th>Income this month</th><th>Note</th></tr></thead><tbody>'+
+ state.sideHustle.map(function(h){return '<tr><td><b>'+esc(h.name)+'</b></td><td>'+money(h.income)+'</td><td>'+esc(h.note)+'</td></tr>';}).join("")+
+ '</tbody><tfoot><tr><td>TOTAL</td><td>'+money(sum(state.sideHustle,function(x){return x.income;}))+'</td><td></td></tr></tfoot></table>';
+ document.getElementById("streamList").innerHTML=state.incomeStreams.map(function(x){
+  return '<div class="card" style="margin-bottom:10px"><div class="progress-label"><span><b>'+esc(x.source)+'</b></span><span>'+money(x.amount)+'</span></div></div>';}).join("");
+ document.getElementById("streamTotal").textContent=money(sum(state.incomeStreams,function(x){return x.amount;}));
+}
+function addHustle(){if(!document.getElementById("hustleName").value){alert("Please enter a hustle.");return;}
+ state.sideHustle.push({name:document.getElementById("hustleName").value,income:num("hustleIncome"),note:document.getElementById("hustleNote").value||""});
+ document.getElementById("hustleName").value="";document.getElementById("hustleIncome").value="";document.getElementById("hustleNote").value="";save();renderAll();}
+function renderSettingsForm(){
+ var s=state.settings;
+ document.getElementById("setName").value=s.name;
+ document.getElementById("setCurrency").value=s.currency;
+ document.getElementById("setYear").value=s.year;
+ document.getElementById("setPeriod").value=s.period;
+ document.getElementById("setStart").value=s.start;
+ document.getElementById("setEnd").value=s.end;
+ document.getElementById("setStarting").value=s.startingBalance;
+ document.getElementById("budgetForm").innerHTML=Object.keys(state.budgets).map(function(c){
+  return '<div><label>'+esc(c)+' Budget</label><input type="number" step="0.01" min="0" value="'+state.budgets[c]+'" onchange="editBudget(\''+c+'\',this.value)"></div>';}).join("");
+}
+var FAQ=[
+ ["How do I start using the planner?","Open the file in any browser. It opens with Emma's January 2027 sample so you can see how it works. Replace the sample with your own tasks, habits and money, or use Clear All in Settings to start blank."],
+ ["How do Top 3 tasks work?","In Plan, tap the star on any task to make it one of your Top 3. Your Top 3 show on Home. Tick one off when it is done — no guilt, no streak to break."],
+ ["How does the focus timer work?","In Plan, press Start focus for a 25-minute block. Work on one thing, then take a break when the timer ends. Pause or reset anytime."],
+ ["How do I log a spend?","Go to Money, then Transactions: pick the Date and Category, type a Description and the Amount, and set Type to Expense. Only Expense rows count towards Total Expenses, and Left to Spend updates straight away."],
+ ["How do Bills work?","In Money, tap a bill's status to change it: Unpaid, Paid or Overdue. Mark a bill Paid when you pay it. Home shows the bills that are still due."],
+ ["How do Habits work?","In Wellness, tap + 1 day when you do a habit. The bar shows how many days out of 7 you did it. There are no streaks to break — just notice the pattern."],
+ ["How do I export my data?","In Settings, under Your Data — Backup & Export: Export Backup (.json) saves everything. Export Excel (.xlsx) gives you a real spreadsheet with one sheet per section. Export CSV saves one section at a time — pick the section in the dropdown first."],
+ ["How do I move my planner to another device?","Export a JSON backup on the first device, then open the planner on the other device and use Import Backup in Settings. The backup restores everything, including tasks, habits and goals."],
+ ["Does it sync between my phone and computer?","No. This is a single HTML file with no account and no cloud — your data stays in the browser on the device you use. Use Export / Import in Settings to move it between devices."],
+ ["What is NOT in this app?","No bank sync, no automatic import, no bill reminders, no account or login, and no cloud sync. The currency symbol in Settings changes the symbol shown everywhere. Your data is stored in this browser only."],
+ ["Which year is the sample data?","The sample data is January 2027 (Emma) — change the year and dates in Settings and the whole planner follows your year."]
+];
+function renderFaq(){
+ document.getElementById("faq").innerHTML=FAQ.map(function(f){return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>';}).join("");
+}
+function editBudget(c,v){var n=parseFloat(v);state.budgets[c]=isNaN(n)?0:n;save();renderAll();}
+function saveSettings(){
+ state.settings.name=document.getElementById("setName").value||"Emma";
+ state.settings.currency=document.getElementById("setCurrency").value;
+ state.settings.year=parseInt(document.getElementById("setYear").value)||2027;
+ state.settings.period=document.getElementById("setPeriod").value;
+ state.settings.start=document.getElementById("setStart").value||state.settings.start;
+ state.settings.end=document.getElementById("setEnd").value||state.settings.end;
+ state.settings.startingBalance=num("setStarting");
+ save();renderAll();alert("Settings saved.");
+}
+function flatGoals(){
+ return state.goals.map(function(g){var pct=g.target?Math.round(g.saved/g.target*100):0;
+  return {name:g.name,target:g.target,saved:g.saved,unit:g.unit,progressPct:pct};});
+}
+function exportJSON(){downloadBackupJSON(state,"ADHD_Life_Planner_Backup.json");}
+function exportXLSX(){
+ downloadXLSX([
+  {name:"Tasks",rows:rowsFromObjects(state.tasks)},
+  {name:"Habits",rows:rowsFromObjects(state.habits)},
+  {name:"Transactions",rows:rowsFromObjects(state.transactions)},
+  {name:"Bills",rows:rowsFromObjects(state.bills)},
+  {name:"Savings",rows:rowsFromObjects(state.savings)},
+  {name:"Debt",rows:rowsFromObjects(state.debt)},
+  {name:"Goals",rows:rowsFromObjects(flatGoals())},
+  {name:"Journal",rows:rowsFromObjects(state.journal)}
+ ],"ADHD_Life_Planner.xlsx");
+}
+function exportCSV(){
+ var sec=document.getElementById("csvSection").value;
+ var map={tasks:state.tasks,habits:state.habits,transactions:state.transactions,bills:state.bills,savings:state.savings,debt:state.debt,goals:flatGoals(),journal:state.journal,meals:state.meals,books:state.books,trips:state.trips};
+ downloadCSV(rowsFromObjects(map[sec]||[]),"ADHD_Life_Planner_"+sec+".csv");
+}
+function importData(ev){
+ var f=ev.target.files[0];if(!f)return;
+ var r=new FileReader();
+ r.onload=function(){try{var d=JSON.parse(r.result);if(!d.settings||!d.tasks)throw 0;state=d;save();renderAll();alert("Backup imported.");}catch(e){alert("That file is not a valid ADHD Life Planner backup.");}};
+ r.readAsText(f);ev.target.value="";
+}
+function blankState(){
+ return {settings:{name:"",currency:"$",year:2027,period:"Monthly",start:"2027-01-01",end:"2027-01-31",startingBalance:0},
+ budgets:{Food:550,Dining:200,Transport:150,Shopping:250,Health:100,Entertainment:100},
+ income:[],transactions:[],bills:[],savings:[],debt:[],tasks:[],projects:[],brainDump:[],countdowns:[],
+ habits:[{name:"Drink water",done:0,target:7},{name:"Morning walk",done:0,target:7},{name:"Read",done:0,target:7},{name:"No-spend day",done:0,target:7}],
+ routinesMorning:[],routinesEvening:[],meals:[],grocery:[],sleep:[],meds:[],fitness:[],water:{goal:8,drunk:0},
+ moodToday:{energy:3,word:"Okay"},moodLog:[],journal:[],gratitude:[],dopamine:[],goals:[],vision:[],
+ people:[],gifts:[],cleaning:[],chores:[],inventory:[],books:[],courses:[],ideas:[],trips:[],packing:[],
+ bucket:[],sideHustle:[],incomeStreams:[]};
+}
+function resetSample(){if(!confirm("Reset to the Emma, January 2027 sample data? Your current data will be replaced."))return;
+ state=JSON.parse(JSON.stringify(SAMPLE));save();renderAll();showPage("home");}
+function clearAll(){if(!confirm("Clear everything and start blank? This cannot be undone (unless you exported a backup first)."))return;
+ state=blankState();save();renderAll();showPage("home");}
+setTheme(theme);
+renderAll();
+</script>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+</script>
+</body>
+</html>
