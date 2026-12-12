@@ -37,6 +37,8 @@ nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
 .neg{color:var(--accent)!important;font-weight:700}
 h2{font-size:18px;margin:18px 0 8px}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;font-size:14px}
+/* tscroll-fix: tables scroll inside their card on phones instead of widening the page */
+#billsTable,#debtTable,#fitnessList,#giftTable,#homeBills,#hustleTable,#incomeTable,#inventoryTable,#mealTable,#moodTable,#peopleTable,#sleepTable,#txTable{overflow-x:auto;-webkit-overflow-scrolling:touch}
 th{background:var(--header);color:var(--header-text);text-align:left;padding:10px 8px;font-size:12px}
 td{padding:10px 8px;border-bottom:1px solid var(--border)}
 tr:last-child td{border-bottom:none}
@@ -56,7 +58,7 @@ label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px;font-wei
 .badge.paid{background:var(--mint)}.badge.unpaid{background:var(--yellow)}.badge.overdue{background:var(--accent);color:#fff}
 .badge.over{background:var(--accent);color:#fff}.badge.ok{background:var(--mint)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:640px){.row2{grid-template-columns:1fr}.hero .big{font-size:36px}table{font-size:13px}}
+@media(max-width:640px){.row2{grid-template-columns:1fr}.hero .big{font-size:36px}table{font-size:13px}th,td{padding:8px 6px}}
 details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px}
 summary{font-weight:700;cursor:pointer}
 details p{color:var(--muted);margin-top:6px;font-size:14px}
