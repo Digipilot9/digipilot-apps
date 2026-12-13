@@ -205,17 +205,22 @@ details p{color:var(--muted);margin-top:6px;font-size:14px}
 </div>
 <h2>Category Budgets</h2>
 <div class="form" id="budgetForm"></div>
-<h2>Your Data &mdash; Backup</h2>
+<h2>Your Data &mdash; Backup &amp; Export</h2>
 <div class="card">
-<p style="font-size:14px">Your data is stored in this browser only. It does <b>not</b> sync between devices. Use Export to save a backup file, and Import to move it to another device.</p>
+<p style="font-size:14px">Your data is stored in this browser only. It does <b>not</b> sync between devices. Use Export to save a backup or a spreadsheet, and Import to move it to another device.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
 <button class="btn" onclick="exportData()">Export Backup (.json)</button>
+<button class="btn" onclick="exportXLSX()">Export Excel (.xlsx)</button>
+<select id="csvSection" style="max-width:220px">
+<option>Income</option><option>Transactions</option><option>Bills</option><option>Savings</option><option>Debt</option>
+</select>
+<button class="btn" onclick="exportCSV()">Export CSV</button>
 <button class="btn ghost" onclick="document.getElementById('importFile').click()">Import Backup</button>
 <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importData(event)">
 <button class="btn ghost" onclick="resetSample()">Reset to Sample Data</button>
 <button class="btn danger" onclick="clearAll()">Clear All (Blank)</button>
 </div>
-<p class="note">Reset to Sample restores Emma, January 2027. Clear All empties every table so you can start fresh.</p>
+<p class="note">Export Excel (.xlsx) creates one sheet per section: Income, Transactions, Bills, Savings and Debt. It opens in Excel, LibreOffice and Google Sheets. Export CSV saves the section you pick above. Reset to Sample restores Emma, January 2027. Clear All empties every table so you can start fresh.</p>
 </div>
 <h2>Add to Home Screen</h2>
 <div class="card"><p style="font-size:14px"><b>iPhone:</b> open this file in Safari &rarr; Share &rarr; Add to Home Screen.<br><b>Android:</b> open in Chrome &rarr; menu &middot;&middot;&middot; &rarr; Add to Home screen.<br>It then opens like an app, and works offline.</p></div>
@@ -231,6 +236,243 @@ details p{color:var(--muted);margin-top:6px;font-size:14px}
 <p class="footer">Simple Budget App &middot; DigiPilotByWaqas &middot; Works offline &middot; No bank sync &middot; No automatic import &middot; No bill reminders</p>
 </div>
 <script>
+/* sb-export: shared exporter (JSON backup, CSV, real .xlsx) — same as the life-planner apps */
+/* =====================================================================
+   Shared exporter for DigiPilotByWaqas HTML apps — JSON backup, CSV and
+   REAL .xlsx export. Pure JavaScript, no libraries, no internet.
+   Paste this whole <script> block into the app's HTML file.
+
+   Usage in the app:
+     downloadBackupJSON(state, "My_Planner_Backup.json")
+     downloadCSV(rowsFromObjects(state.tasks), "Tasks.csv")
+     downloadXLSX([
+       { name: "Tasks",       rows: rowsFromObjects(state.tasks) },
+       { name: "Budget",      rows: rowsFromObjects(state.transactions) },
+       { name: "Bills",       rows: rowsFromObjects(state.bills) },
+     ], "My_Planner.xlsx")
+
+   rowsFromObjects(arr) turns an array of plain objects into a 2D array:
+   first row = column headers (union of keys, in first-seen order),
+   values kept as numbers when they are numbers, else strings.
+   buildXLSXBlob(sheets) returns a Blob of a genuine .xlsx file
+   (ZIP with stored entries, inline strings, bold header row) that
+   opens in Excel, LibreOffice and Google Sheets.
+   ===================================================================== */
+
+function __dl(filename, blob) {
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+function __escXml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
+
+function __escCsv(v) {
+  var s = String(v == null ? "" : v);
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+/* Turn [{a:1,b:"x"}, ...] into [["a","b"],[1,"x"],...] */
+function rowsFromObjects(arr) {
+  if (!arr || !arr.length) return [["(empty)"]];
+  var keys = [];
+  arr.forEach(function (o) {
+    Object.keys(o || {}).forEach(function (k) { if (keys.indexOf(k) === -1) keys.push(k); });
+  });
+  var rows = [keys.slice()];
+  arr.forEach(function (o) {
+    rows.push(keys.map(function (k) {
+      var v = o ? o[k] : "";
+      if (v === true) return "Yes";
+      if (v === false) return "No";
+      return (v == null ? "" : v);
+    }));
+  });
+  return rows;
+}
+
+function buildCSVText(rows) {
+  return rows.map(function (r) { return r.map(__escCsv).join(","); }).join("\r\n") + "\r\n";
+}
+
+function downloadCSV(rows, filename) {
+  __dl(filename, new Blob(["\uFEFF" + buildCSVText(rows)], { type: "text/csv;charset=utf-8" }));
+}
+
+function downloadBackupJSON(state, filename) {
+  __dl(filename, new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+}
+
+/* ---------------- CRC32 + stored (uncompressed) ZIP ---------------- */
+var __CRC_TABLE = (function () {
+  var t = [], c, n, k;
+  for (n = 0; n < 256; n++) {
+    c = n;
+    for (k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function __crc32(u8) {
+  var c = 0xFFFFFFFF, i;
+  for (i = 0; i < u8.length; i++) c = __CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function __u8(str) { return new TextEncoder().encode(str); }
+
+function __zipStore(files) {
+  /* files: [{name, data: string|Uint8Array}] -> Blob (ZIP, method 0 = stored) */
+  var parts = [], central = [], offset = 0, i, f, data, crc, nameBytes;
+  var now = new Date();
+  var dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() >> 1) & 31);
+  var dosDate = (((now.getFullYear() - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+  function u16(n) { return new Uint8Array([n & 255, (n >> 8) & 255]); }
+  function u32(n) { return new Uint8Array([n & 255, (n >> 8) & 255, (n >> 16) & 255, (n >> 24) & 255]); }
+  function concat(list) {
+    var len = 0, out, o = 0;
+    list.forEach(function (p) { len += p.length; });
+    out = new Uint8Array(len);
+    list.forEach(function (p) { out.set(p, o); o += p.length; });
+    return out;
+  }
+  for (i = 0; i < files.length; i++) {
+    f = files[i];
+    data = (typeof f.data === "string") ? __u8(f.data) : f.data;
+    crc = __crc32(data);
+    nameBytes = __u8(f.name);
+    parts.push(concat([u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(dosTime), u16(dosDate),
+      u32(crc), u32(data.length), u32(data.length), u16(nameBytes.length), u16(0), nameBytes, data]));
+    central.push(concat([u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(dosTime), u16(dosDate),
+      u32(crc), u32(data.length), u32(data.length), u16(nameBytes.length), u16(0), u16(0), u16(0), u16(0),
+      u32(0), u32(offset), nameBytes]));
+    offset += parts[parts.length - 1].length;
+  }
+  var cdStart = offset, cd = concat(central);
+  parts.push(cd);
+  parts.push(concat([u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length),
+    u32(cd.length), u32(cdStart), u16(0)]));
+  return new Blob([concat(parts)], { type: "application/zip" });
+}
+
+/* ---------------- XLSX ---------------- */
+function __colLetter(n) {
+  var s = "";
+  while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+  return s;
+}
+
+function __cleanSheetName(name) {
+  var n = String(name || "Sheet").replace(/[\[\]\:\*\?\/\\]/g, " ").trim() || "Sheet";
+  if (n.length > 31) n = n.slice(0, 31);
+  return n;
+}
+
+function __sheetXml(rows) {
+  var ncols = 0, r, c, widths = [];
+  rows.forEach(function (row) { ncols = Math.max(ncols, row.length); });
+  for (c = 0; c < ncols; c++) widths.push(10);
+  rows.forEach(function (row) {
+    row.forEach(function (v, i) {
+      var len = String(v == null ? "" : v).length + 2;
+      if (len > widths[i]) widths[i] = Math.min(40, len);
+    });
+  });
+  var cols = "<cols>" + widths.map(function (w, i) {
+    return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>';
+  }).join("") + "</cols>";
+  var body = "";
+  rows.forEach(function (row, ri) {
+    body += '<row r="' + (ri + 1) + '">';
+    row.forEach(function (v, ci) {
+      var ref = __colLetter(ci + 1) + (ri + 1);
+      var style = (ri === 0) ? ' s="1"' : "";
+      if (typeof v === "number" && isFinite(v)) {
+        body += '<c r="' + ref + '"' + style + '><v>' + v + "</v></c>";
+      } else {
+        body += '<c r="' + ref + '"' + style + ' t="inlineStr"><is><t>' + __escXml(v) + "</t></is></c>";
+      }
+    });
+    body += "</row>";
+  });
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    cols + '<sheetData>' + body + "</sheetData></worksheet>";
+}
+
+function buildXLSXBlob(sheets) {
+  /* sheets: [{name, rows: [[cell,...],...]}] -> Blob (real .xlsx) */
+  var clean = sheets.map(function (s, i) {
+    return { name: __cleanSheetName(s.name || ("Sheet" + (i + 1))), rows: s.rows || [["(empty)"]] };
+  });
+  var seen = {};
+  clean.forEach(function (s) {
+    var base = s.name, n = 2;
+    while (seen[s.name]) { s.name = base.slice(0, 28) + " " + n; n++; }
+    seen[s.name] = true;
+  });
+  var files = [];
+  files.push({
+    name: "[Content_Types].xml",
+    data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      clean.map(function (s, i) {
+        return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+      }).join("") +
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'
+  });
+  files.push({
+    name: "_rels/.rels",
+    data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'
+  });
+  files.push({
+    name: "xl/workbook.xml",
+    data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+      clean.map(function (s, i) {
+        return '<sheet name="' + __escXml(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>';
+      }).join("") + "</sheets></workbook>"
+  });
+  files.push({
+    name: "xl/_rels/workbook.xml.rels",
+    data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      clean.map(function (s, i) {
+        return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>';
+      }).join("") +
+      '<Relationship Id="rId' + (clean.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'
+  });
+  files.push({
+    name: "xl/styles.xml",
+    data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<fonts><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>' +
+      '<fills><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>' +
+      '<borders><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+      '<cellStyleXfs><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+      '<cellXfs><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+      '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>' +
+      '<cellStyles><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+  });
+  clean.forEach(function (s, i) {
+    files.push({ name: "xl/worksheets/sheet" + (i + 1) + ".xml", data: __sheetXml(s.rows) });
+  });
+  var zip = __zipStore(files);
+  return new Blob([zip], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+
+function downloadXLSX(sheets, filename) {
+  __dl(filename, buildXLSXBlob(sheets));
+}
+
 var EXP_CATS=["Food","Dining","Transport","Shopping","Health","Entertainment","Housing","Utilities","Other"];
 var SAMPLE={
  settings:{name:"Emma",currency:"$",year:2027,period:"Monthly",start:"2027-01-01",end:"2027-01-31",startingBalance:500},
@@ -465,6 +707,21 @@ function exportData(){
  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Simple_Budget_Backup.json";a.click();
  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
 }
+function sectionRows(name){
+ switch(name){
+  case "Income": return rowsFromObjects(state.income);
+  case "Transactions": return rowsFromObjects(state.transactions);
+  case "Bills": return rowsFromObjects(state.bills);
+  case "Savings": return rowsFromObjects(state.savings);
+  case "Debt": return rowsFromObjects(state.debt);
+  default: return rowsFromObjects([]);
+ }
+}
+function xlsxSheets(){
+ return ["Income","Transactions","Bills","Savings","Debt"].map(function(n){return {name:n,rows:sectionRows(n)};});
+}
+function exportXLSX(){downloadXLSX(xlsxSheets(),"Simple_Budget.xlsx");}
+function exportCSV(){var n=document.getElementById("csvSection").value;downloadCSV(sectionRows(n),n.replace(/ /g,"_")+".csv");}
 function importData(ev){
  var f=ev.target.files[0];if(!f)return;
  var r=new FileReader();
