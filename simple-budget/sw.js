@@ -2,10 +2,10 @@
    Caches this app's single file so it opens offline after the first
    hosted visit. Only runs on https / localhost; the file:// buyer copy
    in the ZIP ignores it (service workers don't run on file://).
-   v2: the old version served the cached file forever and hid updates,
+   v3: Excel + CSV export added (Dec 13). The old version served the cached file forever and hid updates,
    so this version refreshes the cached file in the background on
    every visit. Bump the version (v3, v4 ...) on every deploy. */
-const CACHE = 'digipilot-simple-budget-v2';
+const CACHE = 'digipilot-simple-budget-v3';
 const FILES = ['./', './index.html'];
 
 self.addEventListener('install', (e) => {
