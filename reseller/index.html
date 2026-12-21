@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sage">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reseller Profit Tracker — DigiPilotByWaqas</title>
+<style>
+:root{--radius:14px}
+html[data-theme="sage"]{--bg:#F6F7F2;--card:#FFFFFF;--header:#5F7161;--header-text:#FFFFFF;--accent:#B3543F;--pink:#E8D5CF;--mint:#DCE8DC;--input:#EDF2EA;--text:#1F2937;--muted:#6B7280;--border:#D1D5DB;--yellow:#F2D38A;--soft:#F3F4F6}
+html[data-theme="dark"]{--bg:#111827;--card:#1F2937;--header:#0F766E;--header-text:#FFFFFF;--accent:#F87171;--pink:#374151;--mint:#134E4A;--input:#374151;--text:#F9FAFB;--muted:#9CA3AF;--border:#374151;--yellow:#78350F;--soft:#374151}
+html[data-theme="blush"]{--bg:#FDF8F6;--card:#FFFFFF;--header:#C08A8E;--header-text:#FFFFFF;--accent:#8E4A52;--pink:#F2D7D7;--mint:#EDE3E0;--input:#F7ECEC;--text:#2E2A33;--muted:#6B7280;--border:#E3CFCF;--yellow:#F5D98A;--soft:#F3F4F6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding-bottom:90px}
+header{background:var(--header);color:var(--header-text);padding:14px 16px 10px;position:sticky;top:0;z-index:20}
+header .wrap{max-width:960px;margin:0 auto}
+header h1{font-size:20px;letter-spacing:.5px}
+header p{opacity:.9;font-size:13px}
+.theme-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.theme-dot{border:2px solid rgba(255,255,255,.6);border-radius:20px;padding:4px 12px;font-size:12px;cursor:pointer;background:rgba(255,255,255,.15);color:var(--header-text)}
+.theme-dot.active{background:#fff;color:#1F2937;border-color:#fff;font-weight:700}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.menu-btn{display:inline-block;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:14px 0 0}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+body.nav-closed nav{display:none}
+.nav-btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:20px;padding:8px 14px;font-size:14px;cursor:pointer}
+.nav-btn.active{background:var(--header);color:var(--header-text);border-color:var(--header);font-weight:700}
+.page{display:none}.page.active{display:block}
+.hero{background:var(--header);color:var(--header-text);border-radius:var(--radius);padding:16px 22px;text-align:center;margin-bottom:14px}
+.hero .label{font-size:12px;letter-spacing:2px;opacity:.9}
+.hero .big{font-size:40px;font-weight:800;line-height:1.1;margin:4px 0}
+.hero .sub{font-size:13px;opacity:.95}
+.hero.over{background:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.card h3{font-size:11px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.card .v{font-size:22px;font-weight:800;margin-top:4px}
+.card .n{font-size:12px;color:var(--muted)}
+.card.pink{background:var(--pink)}.card.mint{background:var(--mint)}.card.yellow{background:var(--yellow)}
+.neg{color:var(--accent)!important;font-weight:700}
+h2{font-size:18px;margin:18px 0 8px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)}
+.table-wrap table{border-radius:0;border:none}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;font-size:14px}
+table.wide{min-width:760px}
+th{background:var(--header);color:var(--header-text);text-align:left;padding:10px 8px;font-size:12px;white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
+td.wrap-cell{white-space:normal}
+tr:last-child td{border-bottom:none}
+tfoot td{font-weight:800;background:var(--soft)}
+input,select{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--input);font-size:15px;color:var(--text)}
+input[type="checkbox"]{width:auto}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px;font-weight:700}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin:12px 0}
+.btn{background:var(--header);color:var(--header-text);border:none;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.btn.danger{background:var(--accent);color:#fff}
+.btn.small{padding:6px 10px;font-size:13px}
+.bar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--header)}
+.bar>div.over{background:var(--accent)}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap}
+.badge.sold{background:var(--mint)}.badge.listed{background:var(--yellow)}.badge.returned{background:var(--accent);color:#fff}
+.badge.ok{background:var(--mint)}.badge.over{background:var(--accent);color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}.hero .big{font-size:34px}table{font-size:13px}th,td{padding:8px 6px}}
+details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin-top:6px;font-size:14px}
+.note{font-size:13px;color:var(--muted);margin:8px 0}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+.progress-label{display:flex;justify-content:space-between;font-size:13px}
+.fee-note{font-size:12px;color:var(--muted);margin-top:6px}
+.plat-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+.plat-row:last-child{border-bottom:none}
+@media print{
+ header,nav,.menu-btn,.footer,.btn,.form,.no-print{display:none!important}
+ body{padding-bottom:0;background:#fff;color:#000}
+ .page{display:none!important}
+ .page.active{display:block!important}
+ .card,.table-wrap{border:1px solid #999}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>RESELLER PROFIT TRACKER</h1>
+<p id="hdrSub">Emma&rsquo;s Vintage Finds &middot; January 2027 &middot; Works offline &mdash; no platform connection needed</p>
+<div class="theme-row">
+<span style="font-size:13px">Theme:</span>
+<button class="theme-dot active" data-theme-btn="sage" onclick="setTheme('sage')">Sage</button>
+<button class="theme-dot" data-theme-btn="dark" onclick="setTheme('dark')">Dark</button>
+<button class="theme-dot" data-theme-btn="blush" onclick="setTheme('blush')">Blush</button>
+<span style="font-size:12px;opacity:.9;margin-left:auto" id="savedNote">Saved on this device</span>
+</div>
+</div></header>
+
+<div class="wrap">
+<button class="menu-btn" id="menuBtn" onclick="toggleNav()">&#9776; Menu</button>
+<nav id="nav">
+<button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard')">Dashboard</button>
+<button class="nav-btn" data-page="inventory" onclick="showPage('inventory')">Inventory</button>
+<button class="nav-btn" data-page="sales" onclick="showPage('sales')">Sales</button>
+<button class="nav-btn" data-page="expenses" onclick="showPage('expenses')">Expenses</button>
+<button class="nav-btn" data-page="pl" onclick="showPage('pl')">Profit &amp; Loss / Tax</button>
+<button class="nav-btn" data-page="settings" onclick="showPage('settings')">Settings</button>
+<button class="nav-btn" data-page="help" onclick="showPage('help')">Help</button>
+</nav>
+
+<!-- DASHBOARD -->
+<section class="page active" id="page-dashboard">
+<div class="hero" id="profitHero">
+<div class="label">TRUE PROFIT &mdash; <span id="heroMonth">JANUARY 2027</span></div>
+<div class="big" id="heroProfit">$57.72</div>
+<div class="sub" id="heroSub">Revenue $279.00 &minus; COGS $76.00 &minus; Fees $35.48 &minus; Shipping $33.55 &minus; Expenses $76.25</div>
+</div>
+<div class="grid" id="kpiGrid"></div>
+<div class="grid" id="glanceGrid"></div>
+<div class="row2">
+<div class="card"><h3>Profit by Platform &mdash; <span class="platMonth">January 2027</span></h3><div id="platBreakdown" style="margin-top:8px"></div><p class="fee-note">Profit per sale = sale price &minus; cost &minus; platform fee &minus; shipping &minus; label. Returned sales are excluded.</p></div>
+<div class="card"><h3>Recent Sales</h3><div id="recentSales" style="margin-top:8px"></div></div>
+</div>
+<p class="note">Change the reporting month in Settings. Inventory value is the cost of everything currently listed (unsold).</p>
+</section>
+
+<!-- INVENTORY -->
+<section class="page" id="page-inventory">
+<h2>Inventory</h2>
+<p class="note">One row per item you own. Status changes to Sold automatically when you record a sale, and back to Listed if that sale is returned.</p>
+<div class="table-wrap"><div id="invTable"></div></div>
+<h2 id="invFormTitle">Add an Item</h2>
+<div class="form">
+<div><label>Item Title</label><input id="invTitle" placeholder="e.g. Vintage Levi&rsquo;s Denim Jacket"></div>
+<div><label>Cost (what you paid)</label><input id="invCost" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div><label>List Price</label><input id="invList" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div><label>Platform Listed On</label><select id="invPlatform"></select></div>
+<div><label>Status</label><select id="invStatus"><option>Listed</option><option>Sold</option><option>Returned</option></select></div>
+<div style="display:flex;align-items:flex-end;gap:8px"><button class="btn" id="invAddBtn" onclick="addItem()">+ Add Item</button><button class="btn ghost" id="invCancelBtn" style="display:none" onclick="cancelEditItem()">Cancel</button></div>
+</div>
+</section>
+
+<!-- SALES -->
+<section class="page" id="page-sales">
+<h2>Record a Sale</h2>
+<p class="note">Pick a listed item. The platform fee is worked out from your fee presets in Settings, and the profit shows live before you save.</p>
+<div class="form">
+<div><label>Item (listed only)</label><select id="saleItem" onchange="onSaleItemChange()"></select></div>
+<div><label>Platform</label><select id="salePlatform" onchange="updateSalePreview()"></select></div>
+<div><label>Sale Price</label><input id="salePrice" type="number" step="0.01" min="0" placeholder="0.00" oninput="updateSalePreview()"></div>
+<div><label>Shipping You Paid</label><input id="saleShip" type="number" step="0.01" min="0" value="0" oninput="updateSalePreview()"></div>
+<div><label>Label Cost</label><input id="saleLabel" type="number" step="0.01" min="0" value="0" oninput="updateSalePreview()"></div>
+<div><label>Sale Date</label><input id="saleDate" type="date" value="2027-01-31"></div>
+<div id="fbShipWrap" style="display:none;align-items:flex-end"><label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--text);font-weight:400"><input type="checkbox" id="saleShipped" checked onchange="updateSalePreview()"> Shipped via onsite checkout (10% fee). Untick for local pickup (0% fee).</label></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addSale()">+ Record Sale</button></div>
+</div>
+<div class="card" id="salePreview" style="margin-bottom:12px"><h3>Sale Preview</h3><div id="salePreviewBody" style="margin-top:6px;font-size:14px">Pick an item to see the fee and profit.</div></div>
+<h2>Sales Log</h2>
+<div class="table-wrap"><div id="salesTable"></div></div>
+<p class="note">Mark a sale Returned and its profit is reversed and the item goes back to Listed in Inventory. The sale stays in the log so your records stay honest.</p>
+</section>
+
+<!-- EXPENSES -->
+<section class="page" id="page-expenses">
+<h2>Expenses</h2>
+<p class="note">Sourcing trips, packaging, supplies, postage &mdash; anything that is not the cost of an item. Expenses count in Profit &amp; Loss for the month of their date.</p>
+<div class="table-wrap"><div id="expTable"></div></div>
+<div class="form">
+<div><label>Date</label><input id="expDate" type="date" value="2027-01-31"></div>
+<div><label>Category</label><select id="expCat"><option>Sourcing</option><option>Packaging</option><option>Supplies</option><option>Postage</option><option>Fees</option><option>Other</option></select></div>
+<div><label>Description</label><input id="expDesc" placeholder="e.g. Mailers + tissue paper"></div>
+<div><label>Amount</label><input id="expAmount" type="number" step="0.01" min="0" placeholder="0.00"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="addExpense()">+ Add Expense</button></div>
+</div>
+<h2>Import Expenses from CSV</h2>
+<div class="card">
+<p style="font-size:14px">Export a CSV from your bank or card, then import it here. Nothing is uploaded &mdash; the file is read in your browser only. Preview the rows before you import.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<button class="btn ghost" onclick="document.getElementById('csvFile').click()">Choose CSV File</button>
+<input type="file" id="csvFile" accept=".csv,text/csv" style="display:none" onchange="loadCsvFile(event)">
+<span class="note" id="csvFileName" style="align-self:center">No file chosen yet.</span>
+</div>
+<div id="csvMap" style="display:none;margin-top:14px">
+<div class="form" style="margin:0 0 12px">
+<div><label>Date Column</label><select id="csvDateCol"></select></div>
+<div><label>Amount Column</label><select id="csvAmtCol"></select></div>
+<div><label>Description Column</label><select id="csvDescCol"></select></div>
+<div><label>Category Column (optional)</label><select id="csvCatCol"></select></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="previewCsv()">Preview</button></div>
+</div>
+<div class="table-wrap"><div id="csvPreview"></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<button class="btn" id="csvImportBtn" style="display:none" onclick="importCsv()">Import These Expenses</button>
+<span class="note" id="csvCount" style="align-self:center"></span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROFIT & LOSS / TAX -->
+<section class="page" id="page-pl">
+<h2>Profit &amp; Loss &mdash; <span id="plYear">2027</span></h2>
+<p class="note"><b>These are worksheets, not tax advice.</b> They add up your own records so you can hand the numbers to your accountant or tax preparer. Check your local tax rules &mdash; this app does not calculate tax owed.</p>
+<div class="table-wrap"><div id="plTable"></div></div>
+<h2>Worksheet &mdash; <span id="plMonthLabel">January 2027</span></h2>
+<div class="card"><div id="plDetail" style="font-size:14px"></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px" class="no-print">
+<button class="btn" onclick="window.print()">Print Worksheet</button>
+<button class="btn ghost" onclick="exportXLSX()">Export Excel (.xlsx)</button>
+</div>
+<p class="note">Printing shows this page only &mdash; the menu, forms and buttons are hidden on paper.</p>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="page-settings">
+<h2>Settings</h2>
+<p class="note">Change these and everything updates. Your data is saved on this device only.</p>
+<div class="form" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+<div><label>Shop Name</label><input id="setShop"></div>
+<div><label>Your Name</label><input id="setName"></div>
+<div><label>Currency Symbol</label><select id="setCurrency"><option>$</option><option>&euro;</option><option>&pound;</option></select></div>
+<div><label>Reporting Month</label><input id="setMonth" type="month"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" onclick="saveSettings()">Save Settings</button></div>
+</div>
+<h2>Platform Fee Presets</h2>
+<p class="note"><b>Fees change &mdash; check your platform&rsquo;s current rates.</b> These are starting points (US rates, checked December 2026). Edit any number and new sales use the new rate straight away. Old sales keep the fee they were recorded with.</p>
+<div id="feeForm"></div>
+<h2>Your Data &mdash; Backup &amp; Export</h2>
+<div class="card">
+<p style="font-size:14px">Your data is stored in this browser only. It does <b>not</b> sync between devices. Use Export to save a backup or a spreadsheet, and Import to move it to another device.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<button class="btn" onclick="exportData()">Export Backup (.json)</button>
+<button class="btn" onclick="exportXLSX()">Export Excel (.xlsx)</button>
+<select id="csvSection" style="max-width:220px">
+<option>Inventory</option><option>Sales</option><option>Expenses</option>
+</select>
+<button class="btn" onclick="exportCSV()">Export CSV</button>
+<button class="btn ghost" onclick="document.getElementById('importFile').click()">Import Backup</button>
+<input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importData(event)">
+<button class="btn ghost" onclick="resetSample()">Reset to Sample Data</button>
+<button class="btn danger" onclick="clearAll()">Clear All (Blank)</button>
+</div>
+<p class="note">Export Excel (.xlsx) creates one sheet per section: Inventory, Sales, Expenses and Settings. It opens in Excel, LibreOffice and Google Sheets. Export CSV saves the section you pick above. Reset to Sample restores Emma&rsquo;s Vintage Finds, January 2027. Clear All empties every table so you can start fresh.</p>
+</div>
+<h2>Add to Home Screen</h2>
+<div class="card"><p style="font-size:14px"><b>iPhone:</b> open this file in Safari &rarr; Share &rarr; Add to Home Screen.<br><b>Android:</b> open in Chrome &rarr; menu &middot;&middot;&middot; &rarr; Add to Home screen.<br>It then opens like an app, and works offline.</p></div>
+</section>
+
+<!-- HELP -->
+<section class="page" id="page-help">
+<h2>Help / FAQ</h2>
+<div id="faq"></div>
+<h2>Honest Limits</h2>
+<div class="card"><p style="font-size:14px">This app is a tracker you fill in by hand. It does <b>not</b> connect to eBay, Etsy, Poshmark, Depop, Mercari, Facebook Marketplace or any bank &mdash; sales and expenses are entered by hand, and there is no automatic import of sales. Platform fees are starting points to check, since fees change. The Profit &amp; Loss screens are worksheets, not tax advice. There is no account and no cloud sync &mdash; your data lives in the browser on this device, so back it up regularly with Export Backup in Settings.</p></div>
+<p class="note">Questions? Message us on Etsy &mdash; DigiPilotByWaqas. Thank you for using Reseller Profit Tracker!</p>
+</section>
+
+<p class="footer">Reseller Profit Tracker &middot; DigiPilotByWaqas &middot; Works offline &middot; No platform connection &middot; No automatic import &middot; Worksheets, not tax advice</p>
+</div>
+<script>
+/* shared exporter (JSON backup, CSV, real .xlsx) — same as the other DigiPilotByWaqas apps */
+/* =====================================================================
+   Shared exporter for DigiPilotByWaqas HTML apps — JSON backup, CSV and
+   REAL .xlsx export. Pure JavaScript, no libraries, no internet.
+   Paste this whole <script> block into the app's HTML file.
+
+   Usage in the app:
+     downloadBackupJSON(state, "My_Planner_Backup.json")
+     downloadCSV(rowsFromObjects(state.tasks), "Tasks.csv")
+     downloadXLSX([
+       { name: "Tasks",       rows: rowsFromObjects(state.tasks) },
+       { name: "Budget",      rows: rowsFromObjects(state.transactions) },
+       { name: "Bills",       rows: rowsFromObjects(state.bills) },
+     ], "My_Planner.xlsx")
+
+   rowsFromObjects(arr) turns an array of plain objects into a 2D array:
+   first row = column headers (union of keys, in first-seen order),
+   values kept as numbers when they are numbers, else strings.
+   buildXLSXBlob(sheets) returns a Blob of a genuine .xlsx file
+   (ZIP with stored entries, inline strings, bold header row) that
+   opens in Excel, LibreOffice and Google Sheets.
+   ===================================================================== */
+
+function __dl(filename, blob) {
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+function __escXml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
+
+function __escCsv(v) {
+  var s = String(v == null ? "" : v);
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+/* Turn [{a:1,b:"x"}, ...] into [["a","b"],[1,"x"],...] */
+function rowsFromObjects(arr) {
+  if (!arr || !arr.length) return [["(empty)"]];
+  var keys = [];
+  arr.forEach(function (o) {
+    Object.keys(o || {}).forEach(function (k) { if (keys.indexOf(k) === -1) keys.push(k); });
+  });
+  var rows = [keys.slice()];
+  arr.forEach(function (o) {
+    rows.push(keys.map(function (k) {
+      var v = o ? o[k] : "";
+      if (v === true) return "Yes";
+      if (v === false) return "No";
+      return (v == null ? "" : v);
+    }));
+  });
+  return rows;
+}
+
+function buildCSVText(rows) {
+  return rows.map(function (r) { return r.map(__escCsv).join(","); }).join("\r\n") + "\r\n";
+}
+
+function downloadCSV(rows, filename) {
+  __dl(filename, new Blob(["\uFEFF" + buildCSVText(rows)], { type: "text/csv;charset=utf-8" }));
+}
+
+function downloadBackupJSON(state, filename) {
+  __dl(filename, new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+}
+
+/* ---------------- CRC32 + stored (uncompressed) ZIP ---------------- */
+var __CRC_TABLE = (function () {
+  var t = [], c, n, k;
+  for (n = 0; n < 256; n++) {
+    c = n;
+    for (k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function __crc32(u8) {
+  var c = 0xFFFFFFFF, i;
+  for (i = 0; i < u8.length; i++) c = __CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function __u8(str) { return new TextEncoder().encode(str); }
+
+function __zipStore(files) {
+  /* files: [{name, data: string|Uint8Array}] -> Blob (ZIP, method 0 = stored) */
+  var parts = [], central = [], offset = 0, i, f, data, crc, nameBytes;
+  var now = new Date();
+  var dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() >> 1) & 31);
+  var dosDate = (((now.getFullYear() - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+  function u16(n) { return new Uint8Array([n & 255, (n >> 8) & 255]); }
+  function u32(n) { return new Uint8Array([n & 255, (n >> 8) & 255, (n >> 16) & 255, (n >> 24) & 255]); }
+  function concat(list) {
+    var len = 0, out, o = 0;
+    list.forEach(function (p) { len += p.length; });
+    out = new Uint8Array(len);
+    list.forEach(function (p) { out.set(p, o); o += p.length; });
+    return out;
+  }
+  for (i = 0; i < files.length; i++) {
+    f = files[i];
+    data = (typeof f.data === "string") ? __u8(f.data) : f.data;
+    crc = __crc32(data);
+    nameBytes = __u8(f.name);
+    parts.push(concat([u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(dosTime), u16(dosDate),
+      u32(crc), u32(data.length), u32(data.length), u16(nameBytes.length), u16(0), nameBytes, data]));
+    central.push(concat([u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(dosTime), u16(dosDate),
+      u32(crc), u32(data.length), u32(data.length), u16(nameBytes.length), u16(0), u16(0), u16(0), u16(0),
+      u32(0), u32(offset), nameBytes]));
+    offset += parts[parts.length - 1].length;
+  }
+  var cdStart = offset, cd = concat(central);
+  parts.push(cd);
+  parts.push(concat([u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length),
+    u32(cd.length), u32(cdStart), u16(0)]));
+  return new Blob([concat(parts)], { type: "application/zip" });
+}
+
+/* ---------------- XLSX ---------------- */
+function __colLetter(n) {
+  var s = "";
+  while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+  return s;
+}
+
+function __cleanSheetName(name) {
+  var n = String(name || "Sheet").replace(/[\[\]\:\*\?\/\\]/g, " ").trim() || "Sheet";
+  if (n.length > 31) n = n.slice(0, 31);
+  return n;
+}
+
+function __sheetXml(rows) {
+  var ncols = 0, r, c, widths = [];
+  rows.forEach(function (row) { ncols = Math.max(ncols, row.length); });
+  for (c = 0; c < ncols; c++) widths.push(10);
+  rows.forEach(function (row) {
+    row.forEach(function (v, i) {
+      var len = String(v == null ? "" : v).length + 2;
+      if (len > widths[i]) widths[i] = Math.min(40, len);
+    });
+  });
+  var cols = "<cols>" + widths.map(function (w, i) {
+    return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>';
+  }).join("") + "</cols>";
+  var body = "";
+  rows.forEach(function (row, ri) {
+    body += '<row r="' + (ri + 1) + '">';
+    row.forEach(function (v, ci) {
+      var ref = __colLetter(ci + 1) + (ri + 1);
+      var style = (ri === 0) ? ' s="1"' : "";
+      if (typeof v === "number" && isFinite(v)) {
+        body += '<c r="' + ref + '"' + style + '><v>' + v + "</v></c>";
+      } else {
+        body += '<c r="' + ref + '"' + style + ' t="inlineStr"><is><t>' + __escXml(v) + "</t></is></c>";
+      }
+    });
+    body += "</row>";
+  });
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    cols + '<sheetData>' + body + "</sheetData></worksheet>";
+}
+
+function buildXLSXBlob(sheets) {
+  /* sheets: [{name, rows: [[cell,...],...]}] -> Blob (real .xlsx) */
+  var clean = sheets.map(function (s, i) {
+    return { name: __cleanSheetName(s.name || ("Sheet" + (i + 1))), rows: s.rows || [["(empty)"]] };
+  });
+  var seen = {};
+  clean.forEach(function (s) {
+    var base = s.name, n = 2;
+    while (seen[s.name]) { s.name = base.slice(0, 28) + " " + n; n++; }
+    seen[s.name] = true;
+  });
+  var files = [];
+  files.push({
+    name: "[Content_Types].xml",
+    data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      clean.map(function (s, i) {
+        return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+      }).join("") +
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'
+  });
+  files.push({
+    name: "_rels/.rels",
+    data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'
+  });
+  files.push({
+    name: "xl/workbook.xml",
+    data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+      clean.map(function (s, i) {
+        return '<sheet name="' + __escXml(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>';
+      }).join("") + "</sheets></workbook>"
+  });
+  files.push({
+    name: "xl/_rels/workbook.xml.rels",
+    data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      clean.map(function (s, i) {
+        return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>';
+      }).join("") +
+      '<Relationship Id="rId' + (clean.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'
+  });
+  files.push({
+    name: "xl/styles.xml",
+    data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<fonts><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>' +
+      '<fills><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>' +
+      '<borders><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+      '<cellStyleXfs><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+      '<cellXfs><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+      '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>' +
+      '<cellStyles><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+  });
+  clean.forEach(function (s, i) {
+    files.push({ name: "xl/worksheets/sheet" + (i + 1) + ".xml", data: __sheetXml(s.rows) });
+  });
+  var zip = __zipStore(files);
+  return new Blob([zip], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+
+function downloadXLSX(sheets, filename) {
+  __dl(filename, buildXLSXBlob(sheets));
+}
+
+var PLATFORMS=["eBay","Etsy","Poshmark","Depop","Mercari","Facebook"];
+var EXP_CATS=["Sourcing","Packaging","Supplies","Postage","Fees","Other"];
+/* Fee presets — US rates, checked December 2026. All editable in Settings. */
+var DEFAULT_FEES={
+ "eBay":{label:"eBay",pct:13.6,fixed:0.40,fixedSmall:0.30,smallUnder:10,basis:"item price + shipping + sales tax",note:"Most categories, no store. Some categories differ (e.g. trading cards 13.25%). Per-order fee is $0.30 on orders of $10 or less, $0.40 above."},
+ "Etsy":{label:"Etsy",txnPct:6.5,procPct:3,fixed:0.25,listing:0.20,basis:"transaction on item price + shipping (not US sales tax); processing on total incl. shipping + tax",note:"6.5% transaction fee + 3% payment processing + $0.25 per order, plus the $0.20 listing fee. Offsite Ads (12%/15%) are NOT included — add them as an expense if they apply."},
+ "Poshmark":{label:"Poshmark",pct:20,flatUnder:2.95,under:15,basis:"final sale price only (not shipping or tax)",note:"$2.95 flat on sales under $15; 20% on sales of $15 or more. The buyer pays the shipping label, so shipping is usually $0 for you."},
+ "Depop":{label:"Depop",sellingPct:0,pct:3.3,fixed:0.45,basis:"item price + shipping + tax",note:"No selling fee for US sellers since July 2024. What remains is payment processing: 3.3% + $0.45 per order. Boosted listings pay an extra 12% — add it as an expense if you boost."},
+ "Mercari":{label:"Mercari",pct:10,fixed:0,basis:"item price + buyer-paid shipping",note:"10% selling fee, reinstated 6 January 2025. No separate payment processing fee for sellers."},
+ "Facebook":{label:"Facebook Marketplace",pct:10,minFee:0.80,basis:"shipped orders via onsite checkout (item + shipping + tax)",note:"10% on shipped orders through onsite checkout, minimum $0.80 per order. Local pickup paid in person: 0% — untick \u201cShipped\u201d when you record the sale."}
+};
+var SAMPLE={
+ settings:{shopName:"Emma's Vintage Finds",name:"Emma",currency:"$",reportMonth:"2027-01",year:2027},
+ fees:JSON.parse(JSON.stringify(DEFAULT_FEES)),
+ nextId:100,
+ inventory:[
+  {id:1,title:"Vintage Levi's Denim Jacket",cost:12,list:45,platform:"eBay",status:"Sold"},
+  {id:2,title:"Pyrex Mixing Bowl Set",cost:8,list:32,platform:"Etsy",status:"Sold"},
+  {id:3,title:"Nike Air Max Sneakers",cost:25,list:85,platform:"Poshmark",status:"Sold"},
+  {id:4,title:"Leather Crossbody Bag",cost:15,list:55,platform:"Depop",status:"Sold"},
+  {id:5,title:"Ceramic Vase",cost:6,list:24,platform:"Mercari",status:"Sold"},
+  {id:6,title:"Wooden Record Crate",cost:10,list:38,platform:"Facebook",status:"Sold"},
+  {id:7,title:"Wool Knit Sweater",cost:9,list:36,platform:"eBay",status:"Listed"},
+  {id:8,title:"Brass Table Lamp",cost:14,list:48,platform:"Etsy",status:"Listed"},
+  {id:9,title:"Vintage Film Camera",cost:30,list:95,platform:"eBay",status:"Listed"},
+  {id:10,title:"Denim Mini Skirt",cost:7,list:28,platform:"Poshmark",status:"Listed"}],
+ sales:[
+  {id:11,itemId:1,item:"Vintage Levi's Denim Jacket",platform:"eBay",price:45,cost:12,ship:6.50,label:0,fee:6.52,profit:19.98,date:"2027-01-03",returned:false,shipped:true},
+  {id:12,itemId:2,item:"Pyrex Mixing Bowl Set",platform:"Etsy",price:32,cost:8,ship:5.20,label:0,fee:3.49,profit:15.31,date:"2027-01-06",returned:false,shipped:true},
+  {id:13,itemId:3,item:"Nike Air Max Sneakers",platform:"Poshmark",price:85,cost:25,ship:0,label:0,fee:17.00,profit:43.00,date:"2027-01-09",returned:false,shipped:true},
+  {id:14,itemId:4,item:"Leather Crossbody Bag",platform:"Depop",price:55,cost:15,ship:7.80,label:0,fee:2.27,profit:29.93,date:"2027-01-12",returned:false,shipped:true},
+  {id:15,itemId:5,item:"Ceramic Vase",platform:"Mercari",price:24,cost:6,ship:4.95,label:0,fee:2.40,profit:10.65,date:"2027-01-15",returned:false,shipped:true},
+  {id:16,itemId:6,item:"Wooden Record Crate",platform:"Facebook",price:38,cost:10,ship:9.10,label:0,fee:3.80,profit:15.10,date:"2027-01-18",returned:false,shipped:true},
+  {id:17,itemId:10,item:"Denim Mini Skirt",platform:"Poshmark",price:28,cost:7,ship:0,label:0,fee:5.60,profit:15.40,date:"2027-01-21",returned:true,shipped:true}],
+ expenses:[
+  {id:21,date:"2027-01-04",cat:"Sourcing",desc:"Goodwill haul - 12 items",amount:45.00},
+  {id:22,date:"2027-01-11",cat:"Packaging",desc:"Mailers + tissue paper",amount:18.50},
+  {id:23,date:"2027-01-18",cat:"Supplies",desc:"Bubble wrap + tape",amount:12.75}]
+};
+var KEY="resellerProfitApp.v1";
+var state;
+try{var raw=localStorage.getItem(KEY);state=raw?JSON.parse(raw):JSON.parse(JSON.stringify(SAMPLE));}catch(e){state=JSON.parse(JSON.stringify(SAMPLE));}
+if(!state.fees)state.fees=JSON.parse(JSON.stringify(DEFAULT_FEES));
+if(!state.nextId)state.nextId=100;
+var theme=localStorage.getItem("resellerProfitApp.theme")||"sage";
+var editingItemId=null;
+var csvData=null,csvHeaders=null,csvParsedRows=null;
+function money(n){var c=(state&&state.settings?state.settings.currency:"$");return c+Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function round2(n){return Math.round((Number(n)||0)*100)/100;}
+function sum(arr,fn){return arr.reduce(function(a,x){return a+(fn(x)||0);},0);}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function monthLabel(ym){var m=["January","February","March","April","May","June","July","August","September","October","November","December"];var p=String(ym||"").split("-");return (m[parseInt(p[1],10)-1]||"")+" "+(p[0]||"");}
+function monthName(ym){return monthLabel(ym);}
+/* Fee engine — one rule per platform, matching the presets above. */
+function calcFee(platform,price,shipped){
+ var f=state.fees[platform];if(!f)return 0;
+ price=Number(price)||0;
+ if(platform==="eBay")return round2(price*f.pct/100+(price<=f.smallUnder?f.fixedSmall:f.fixed));
+ if(platform==="Etsy")return round2(price*(f.txnPct+f.procPct)/100+f.fixed+f.listing);
+ if(platform==="Poshmark")return price<f.under?f.flatUnder:round2(price*f.pct/100);
+ if(platform==="Depop")return round2(price*f.pct/100+f.fixed);
+ if(platform==="Mercari")return round2(price*f.pct/100+f.fixed);
+ if(platform==="Facebook")return shipped?Math.max(round2(price*f.pct/100),f.minFee):0;
+ return round2(price*(f.pct||0)/100+(f.fixed||0));
+}
+function saleProfit(s){return round2(s.price-s.cost-s.fee-s.ship-s.label);}
+function activeSales(month){return state.sales.filter(function(s){return !s.returned&&(!month||s.date.indexOf(month)===0);});}
+function monthTotals(month){
+ var s=activeSales(month);
+ var t={};
+ t.revenue=round2(sum(s,function(x){return x.price;}));
+ t.cogs=round2(sum(s,function(x){return x.cost;}));
+ t.fees=round2(sum(s,function(x){return x.fee;}));
+ t.shipping=round2(sum(s,function(x){return x.ship+x.label;}));
+ t.gross=round2(t.revenue-t.cogs);
+ t.salesProfit=round2(t.revenue-t.cogs-t.fees-t.shipping);
+ t.expenses=round2(sum(state.expenses.filter(function(e){return !month||e.date.indexOf(month)===0;}),function(x){return x.amount;}));
+ t.net=round2(t.salesProfit-t.expenses);
+ t.sold=s.length;
+ t.margin=t.revenue?round2(t.net/t.revenue*100):0;
+ t.perPlatform={};
+ PLATFORMS.forEach(function(p){t.perPlatform[p]={count:0,revenue:0,profit:0};});
+ s.forEach(function(x){var r=t.perPlatform[x.platform]||(t.perPlatform[x.platform]={count:0,revenue:0,profit:0});r.count++;r.revenue=round2(r.revenue+x.price);r.profit=round2(r.profit+x.profit);});
+ return t;
+}
+function inventoryValue(){return round2(sum(state.inventory.filter(function(i){return i.status==="Listed";}),function(i){return i.cost;}));}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+ var n=document.getElementById("savedNote");if(n)n.textContent="Saved on this device \u2713";}
+function toggleNav(){
+ var closed=document.body.classList.toggle("nav-closed");
+ try{localStorage.setItem("resellerProfitApp.navOpen",closed?"0":"1");}catch(e){}
+ document.getElementById("menuBtn").innerHTML=closed?"&#9776; Menu":"&#9776; Menu &middot; Hide";
+}
+function showPage(p){
+ document.querySelectorAll(".page").forEach(function(s){s.classList.remove("active");});
+ document.getElementById("page-"+p).classList.add("active");
+ document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.toggle("active",b.dataset.page===p);});
+ if(window.innerWidth<=640&&!document.body.classList.contains("nav-closed"))toggleNav();
+ window.scrollTo({top:0});
+}
+function setTheme(th){
+ theme=th;document.documentElement.setAttribute("data-theme",th);
+ try{localStorage.setItem("resellerProfitApp.theme",th);}catch(e){}
+ document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.classList.toggle("active",b.dataset.themeBtn===th);});
+}
+function renderAll(){
+ var s=state.settings,m=s.reportMonth,t=monthTotals(m);
+ document.getElementById("hdrSub").textContent=s.shopName+" \u00b7 "+monthLabel(m)+" \u00b7 Works offline \u2014 no platform connection needed";
+ document.getElementById("heroMonth").textContent=monthLabel(m).toUpperCase();
+ var hero=document.getElementById("profitHero");
+ hero.classList.toggle("over",t.net<0);
+ document.getElementById("heroProfit").textContent=money(t.net);
+ document.getElementById("heroSub").textContent="Revenue "+money(t.revenue)+" \u2212 COGS "+money(t.cogs)+" \u2212 Fees "+money(t.fees)+" \u2212 Shipping "+money(t.shipping)+" \u2212 Expenses "+money(t.expenses);
+ var invVal=inventoryValue();
+ var listed=state.inventory.filter(function(i){return i.status==="Listed";}).length;
+ var kpis=[
+  ["True Profit",money(t.net),"Revenue \u2212 COGS \u2212 fees \u2212 shipping \u2212 expenses","pink"],
+  ["Revenue",money(t.revenue),t.sold+" sale"+(t.sold===1?"":"s")+" in "+monthLabel(m),""],
+  ["Platform Fees",money(t.fees),"From your fee presets",""],
+  ["Items Sold",t.sold,"Not counting returns","mint"],
+  ["Inventory Value",money(invVal),"Cost of "+listed+" listed item"+(listed===1?"":"s"),"yellow"],
+  ["Net Margin",t.margin.toFixed(1)+"%","True profit \u00f7 revenue",""]];
+ document.getElementById("kpiGrid").innerHTML=kpis.map(function(k){
+  return '<div class="card '+k[3]+'"><h3>'+k[0]+'</h3><div class="v'+(k[0]==="True Profit"&&t.net<0?" neg":"")+'">'+k[1]+'</div><div class="n">'+k[2]+'</div></div>';}).join("");
+ document.getElementById("glanceGrid").innerHTML=[
+  ["Gross Profit",money(t.gross),"Revenue \u2212 cost of goods"],
+  ["Cost of Goods",money(t.cogs),"What the sold items cost you"],
+  ["Shipping Paid",money(t.shipping),"Postage + labels you paid"],
+  ["Expenses",money(t.expenses),"Sourcing, packaging, supplies"],
+  ["Avg Profit / Sale",money(t.sold?t.salesProfit/t.sold:0),"Sales profit \u00f7 items sold"],
+  ["Items Listed",listed,"In stock right now"]
+ ].map(function(k){return '<div class="card"><h3>'+k[0]+'</h3><div class="v">'+k[1]+'</div><div class="n">'+k[2]+'</div></div>';}).join("");
+ document.querySelectorAll(".platMonth").forEach(function(el){el.textContent=monthLabel(m);});
+ var platHtml=PLATFORMS.map(function(p){
+  var r=t.perPlatform[p];
+  if(!r.count)return '<div class="plat-row"><span>'+p+'</span><span style="color:var(--muted)">No sales</span></div>';
+  return '<div class="plat-row"><span><b>'+p+'</b> &middot; '+r.count+' sale'+(r.count===1?"":"s")+' &middot; '+money(r.revenue)+'</span><b class="'+(r.profit<0?"neg":"")+'">'+money(r.profit)+'</b></div>';
+ }).join("");
+ document.getElementById("platBreakdown").innerHTML=platHtml;
+ var recent=state.sales.slice().sort(function(a,b){return b.date.localeCompare(a.date);}).slice(0,5);
+ document.getElementById("recentSales").innerHTML=recent.length?recent.map(function(x){
+  return '<div class="plat-row"><span>'+esc(x.item)+' <span style="color:var(--muted)">('+esc(x.platform)+')</span>'+(x.returned?' <span class="badge returned">Returned</span>':"")+'</span><b class="'+(x.returned?"neg":"")+'">'+money(x.returned?0:x.profit)+'</b></div>';
+ }).join(""):"<p class='note'>No sales yet.</p>";
+ renderInventory();renderSales();renderExpenses();renderPL();renderSettingsForm();renderFeeForm();renderFaq();
+}
+function renderInventory(){
+ var t=monthTotals(state.settings.reportMonth);
+ document.getElementById("invTable").innerHTML='<table class="wide"><thead><tr><th>Item</th><th>Cost</th><th>List Price</th><th>Platform</th><th>Status</th><th></th></tr></thead><tbody>'+
+ state.inventory.map(function(x){
+  var cls=x.status==="Sold"?"sold":x.status==="Returned"?"returned":"listed";
+  return '<tr><td class="wrap-cell">'+esc(x.title)+'</td><td>'+money(x.cost)+'</td><td>'+money(x.list)+'</td><td>'+esc(x.platform)+'</td><td><span class="badge '+cls+'">'+esc(x.status)+'</span></td><td><button class="btn ghost small" onclick="editItem('+x.id+')">Edit</button> <button class="btn ghost small" onclick="delItem('+x.id+')">Delete</button></td></tr>';}).join("")+
+ '</tbody><tfoot><tr><td>INVENTORY VALUE (LISTED, AT COST)</td><td>'+money(inventoryValue())+'</td><td colspan="4">'+state.inventory.length+' items &middot; '+state.inventory.filter(function(i){return i.status==="Listed";}).length+' listed</td></tr></tfoot></table>';
+ var sel=document.getElementById("invPlatform");
+ if(sel.options.length===0){PLATFORMS.forEach(function(p){var o=document.createElement("option");o.textContent=p;sel.appendChild(o);});}
+}
+function renderSales(){
+ var sel=document.getElementById("saleItem");
+ var listed=state.inventory.filter(function(i){return i.status==="Listed";});
+ var cur=sel.value;
+ sel.innerHTML=listed.length?listed.map(function(i){return '<option value="'+i.id+'">'+esc(i.title)+' \u2014 '+money(i.list)+' ('+esc(i.platform)+')</option>';}).join(""):'<option value="">No items listed — add one in Inventory first</option>';
+ if(cur&&listed.some(function(i){return String(i.id)===cur;}))sel.value=cur;
+ var psel=document.getElementById("salePlatform");
+ if(psel.options.length===0){PLATFORMS.forEach(function(p){var o=document.createElement("option");o.textContent=p;psel.appendChild(o);});}
+ var rows=state.sales.slice().sort(function(a,b){return b.date.localeCompare(a.date);});
+ var tot=monthTotals(state.settings.reportMonth);
+ document.getElementById("salesTable").innerHTML='<table class="wide"><thead><tr><th>Date</th><th>Item</th><th>Platform</th><th>Price</th><th>Cost</th><th>Fee</th><th>Ship + Label</th><th>Profit</th><th>Status</th><th></th></tr></thead><tbody>'+
+ rows.map(function(x){
+  return '<tr><td>'+esc(x.date)+'</td><td class="wrap-cell">'+esc(x.item)+'</td><td>'+esc(x.platform)+'</td><td>'+money(x.price)+'</td><td>'+money(x.cost)+'</td><td>'+money(x.fee)+'</td><td>'+money(x.ship+x.label)+'</td><td class="'+(x.returned||x.profit<0?"neg":"")+'">'+(x.returned?"\u2014":money(x.profit))+'</td><td>'+(x.returned?'<span class="badge returned">Returned</span>':'<button class="btn ghost small" onclick="returnSale('+x.id+')">Mark Returned</button>')+'</td><td><button class="btn ghost small" onclick="delSale('+x.id+')">Delete</button></td></tr>';}).join("")+
+ '</tbody><tfoot><tr><td colspan="3">'+monthLabel(state.settings.reportMonth)+' TOTALS (excl. returns)</td><td>'+money(tot.revenue)+'</td><td>'+money(tot.cogs)+'</td><td>'+money(tot.fees)+'</td><td>'+money(tot.shipping)+'</td><td>'+money(tot.salesProfit)+'</td><td colspan="2">'+tot.sold+' sales</td></tr></tfoot></table>';
+ updateSalePreview();
+}
+function renderExpenses(){
+ var t=monthTotals(state.settings.reportMonth);
+ document.getElementById("expTable").innerHTML='<table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th></th></tr></thead><tbody>'+
+ state.expenses.slice().sort(function(a,b){return b.date.localeCompare(a.date);}).map(function(x){
+  return '<tr><td>'+esc(x.date)+'</td><td>'+esc(x.cat)+'</td><td class="wrap-cell">'+esc(x.desc)+'</td><td>'+money(x.amount)+'</td><td><button class="btn ghost small" onclick="delExpense('+x.id+')">Delete</button></td></tr>';}).join("")+
+ '</tbody><tfoot><tr><td colspan="3">'+monthLabel(state.settings.reportMonth)+' TOTAL</td><td>'+money(t.expenses)+'</td><td></td></tr></tfoot></table>';
+}
+function renderPL(){
+ var y=state.settings.year;
+ document.getElementById("plYear").textContent=y;
+ document.getElementById("plMonthLabel").textContent=monthLabel(state.settings.reportMonth);
+ var months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+ var rows=months.map(function(mn,mi){
+  var ym=y+"-"+("0"+(mi+1)).slice(-2),t=monthTotals(ym);
+  return {m:mn,t:t};
+ });
+ var tot={revenue:0,cogs:0,fees:0,shipping:0,expenses:0,net:0};
+ rows.forEach(function(r){tot.revenue+=r.t.revenue;tot.cogs+=r.t.cogs;tot.fees+=r.t.fees;tot.shipping+=r.t.shipping;tot.expenses+=r.t.expenses;tot.net+=r.t.net;});
+ document.getElementById("plTable").innerHTML='<table class="wide"><thead><tr><th>Month</th><th>Revenue</th><th>COGS</th><th>Fees</th><th>Shipping</th><th>Expenses</th><th>Net Profit</th></tr></thead><tbody>'+
+ rows.map(function(r){
+  return '<tr><td>'+r.m+'</td><td>'+money(r.t.revenue)+'</td><td>'+money(r.t.cogs)+'</td><td>'+money(r.t.fees)+'</td><td>'+money(r.t.shipping)+'</td><td>'+money(r.t.expenses)+'</td><td class="'+(r.t.net<0?"neg":"")+'">'+money(r.t.net)+'</td></tr>';}).join("")+
+ '</tbody><tfoot><tr><td>'+y+' TOTAL</td><td>'+money(round2(tot.revenue))+'</td><td>'+money(round2(tot.cogs))+'</td><td>'+money(round2(tot.fees))+'</td><td>'+money(round2(tot.shipping))+'</td><td>'+money(round2(tot.expenses))+'</td><td>'+money(round2(tot.net))+'</td></tr></tfoot></table>';
+ var t=monthTotals(state.settings.reportMonth);
+ document.getElementById("plDetail").innerHTML=[
+  ["Revenue (sales, excl. returns)",t.revenue],
+  ["\u2212 Cost of goods sold (COGS)",-t.cogs],
+  ["= Gross profit",t.gross],
+  ["\u2212 Platform fees",-t.fees],
+  ["\u2212 Shipping & labels paid",-t.shipping],
+  ["\u2212 Business expenses",-t.expenses],
+  ["= NET PROFIT",t.net]
+ ].map(function(r){return '<div class="plat-row"><span>'+r[0]+'</span><b>'+money(r[1])+'</b></div>';}).join("")+
+ '<p class="fee-note" style="margin-top:10px">Worksheet for '+monthLabel(state.settings.reportMonth)+'. These are worksheets, not tax advice. Keep receipts for every expense and sale, and check your local tax rules before you file.</p>';
+}
+function renderSettingsForm(){
+ var s=state.settings;
+ document.getElementById("setShop").value=s.shopName;
+ document.getElementById("setName").value=s.name;
+ document.getElementById("setCurrency").value=s.currency;
+ document.getElementById("setMonth").value=s.reportMonth;
+}
+function renderFeeForm(){
+ var html="";
+ PLATFORMS.forEach(function(p){
+  var f=state.fees[p];
+  html+='<div class="card" style="margin-bottom:10px"><div class="progress-label"><span><b>'+esc(f.label)+'</b></span><span style="color:var(--muted);font-size:12px">Charged on: '+esc(f.basis)+'</span></div>';
+  html+='<p class="fee-note">'+esc(f.note)+'</p><div class="form" style="margin:10px 0 0">';
+  if(p==="eBay"){
+   html+='<div><label>Fee %</label><input type="number" step="0.01" min="0" data-fee="'+p+'" data-key="pct" value="'+f.pct+'"></div>';
+   html+='<div><label>Fixed / order (over $10)</label><input type="number" step="0.01" min="0" data-fee="'+p+'" data-key="fixed" value="'+f.fixed+'"></div>';
+   html+='<div><label>Fixed / order ($10 or less)</label><input type="number" step="0.01" min="0" data-fee="'+p+'" data-key="fixedSmall" value="'+f.fixedSmall+'"></div>';
+   html+='<div><label>Small-order threshold ($)</label><input type="number" step="0.01" min="0" data-fee="'+p+'" data-key="smallUnder" value="'+f.smallUnder+'"></div>';
+  }else if(p==="Etsy"){
+   html+='<div><label>Transaction fee %</label><input type="number" step="0.01" min="0" data-fee="'+p+'" data-key="txnPct" value="'+f.txnPct+'"></div>';
+   html+='<div><label>Payment processing %</label><input type="number" step="0.01" min="0" data-fee="'+p+'" data-key="procPct" value="'+f.procPct+'"></div>';
+   html+='<div><label>Processing fixed / order</label><input type="number" step="0.01" min="0" data-fee="'+p+'" data-key="fixed" value="'+f.fixed+'"></div>';
+   html+='<div><label>Listing fee / sale</label><input type="number" step="0.01" min="0" data-fee="'+p+'" data-key="listing" value="'+f.listing+'"></div>';
+  }else if(p==="Poshmark"){
+   html+='<div><label>Fee % (sales $15+)</label><input type="number" step="0.01" min="0" data-fee="'+p+'" data-key="pct" value="'+f.pct+'"></div>';
+   html+='<div><label>Flat fee (sales under $15)</label><input type="number" step="0.01" min="0" data-fee="'+p+'" data-key="flatUnder" value="'+f.flatUnder+'"></div>';
+   html+='<div><label>Flat-fee threshold ($)</label><input type="number" step="0.01" min="0" data-fee="'+p+'" data-key="under" value="'+f.under+'"></div>';
+  }else if(p==="Depop"){
+   html+='<div><label>Selling fee %</label><input type="number" step="0.01" min="0" data-fee="'+p+'" data-key="sellingPct" value="'+f.sellingPct+'"></div>';
+   html+='<div><label>Payment processing %</label><input type="number" step="0.01" min="0" data-fee="'+p+'" data-key="pct" value="'+f.pct+'"></div>';
+   html+='<div><label>Processing fixed / order</label><input type="number" step="0.01" min="0" data-fee="'+p+'" data-key="fixed" value="'+f.fixed+'"></div>';
+  }else if(p==="Mercari"){
+   html+='<div><label>Selling fee %</label><input type="number" step="0.01" min="0" data-fee="'+p+'" data-key="pct" value="'+f.pct+'"></div>';
+   html+='<div><label>Fixed / order</label><input type="number" step="0.01" min="0" data-fee="'+p+'" data-key="fixed" value="'+f.fixed+'"></div>';
+  }else if(p==="Facebook"){
+   html+='<div><label>Fee % (shipped orders)</label><input type="number" step="0.01" min="0" data-fee="'+p+'" data-key="pct" value="'+f.pct+'"></div>';
+   html+='<div><label>Minimum fee / order</label><input type="number" step="0.01" min="0" data-fee="'+p+'" data-key="minFee" value="'+f.minFee+'"></div>';
+   html+='<div><label>Local pickup fee %</label><input type="number" step="0.01" min="0" value="0" disabled></div>';
+  }
+  html+='</div></div>';
+ });
+ document.getElementById("feeForm").innerHTML=html;
+}
+var FAQ=[
+ ["How do I add an item to inventory?","Go to Inventory, type the Item Title, what you paid (Cost), the List Price and the platform it is listed on. Status starts as Listed."],
+ ["How do I record a sale?","Go to Sales, pick the item from the list (only listed items show), check the platform and sale price, add the shipping and label you paid, and tap Record Sale. The fee is worked out from your presets and the profit shows before you save. The item becomes Sold in Inventory."],
+ ["How do I handle a return?","In the Sales Log, tap Mark Returned on that sale. Its profit is reversed, it no longer counts in revenue or profit, and the item goes back to Listed in Inventory. The sale stays in the log so your records stay honest."],
+ ["How are platform fees worked out?","Each platform has a preset in Settings — eBay 13.6% + $0.40 ($0.30 on orders of $10 or less), Etsy 6.5% + 3% + $0.25 + $0.20 listing, Poshmark $2.95 under $15 / 20% from $15, Depop 3.3% + $0.45 processing (no selling fee), Mercari 10%, Facebook Marketplace 10% shipped (min $0.80) / 0% local. Fees change, so check your platform's current rates and edit the presets."],
+ ["What is True Profit?","True Profit = Revenue \u2212 cost of the items sold \u2212 platform fees \u2212 shipping and labels you paid \u2212 business expenses. It is the money the month actually made you, after everything."],
+ ["How do I import expenses from my bank?","Go to Expenses, tap Choose CSV File and pick the CSV your bank or card gives you. Match each column (date, amount, description), preview the rows, then tap Import These Expenses. The file never leaves your browser."],
+ ["How do I back up my data?","In Settings, tap Export Backup (.json) and save the file somewhere safe. To move to another device, tap Import Backup there. Export Excel (.xlsx) gives you one sheet per section, and Export CSV saves one section at a time."],
+ ["What is NOT in this app?","No connection to any selling platform or bank — everything is entered by hand, and sales are never imported automatically. No account, no cloud sync, no automatic import of sales. Platform fees are starting points to check, since fees change. The Profit & Loss screens are worksheets, not tax advice. Your data lives in the browser on this device — back it up regularly."],
+ ["Which month does the Dashboard show?","The month in Settings under Reporting Month. The sample data is January 2027 for Emma's Vintage Finds. Change the month and the Dashboard, Sales totals and Profit & Loss worksheet follow it."]
+];
+function renderFaq(){
+ document.getElementById("faq").innerHTML=FAQ.map(function(f){return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>';}).join("");
+}
+function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;}
+function nextId(){return state.nextId++;}
+function addItem(){
+ var title=document.getElementById("invTitle").value.trim();
+ if(!title){alert("Please enter an item title.");return;}
+ var cost=num("invCost"),list=num("invList");
+ if(editingItemId!==null){
+  var it=state.inventory.find(function(i){return i.id===editingItemId;});
+  if(it){it.title=title;it.cost=cost;it.list=list;it.platform=document.getElementById("invPlatform").value;it.status=document.getElementById("invStatus").value;}
+  cancelEditItem();
+ }else{
+  state.inventory.push({id:nextId(),title:title,cost:cost,list:list,platform:document.getElementById("invPlatform").value,status:document.getElementById("invStatus").value});
+ }
+ document.getElementById("invTitle").value="";document.getElementById("invCost").value="";document.getElementById("invList").value="";
+ save();renderAll();
+}
+function editItem(id){
+ var it=state.inventory.find(function(i){return i.id===id;});if(!it)return;
+ editingItemId=id;
+ document.getElementById("invTitle").value=it.title;
+ document.getElementById("invCost").value=it.cost;
+ document.getElementById("invList").value=it.list;
+ document.getElementById("invPlatform").value=it.platform;
+ document.getElementById("invStatus").value=it.status;
+ document.getElementById("invFormTitle").textContent="Edit Item";
+ document.getElementById("invAddBtn").textContent="Save Changes";
+ document.getElementById("invCancelBtn").style.display="";
+ document.getElementById("invTitle").focus();
+ window.scrollTo({top:document.getElementById("invFormTitle").offsetTop-80});
+}
+function cancelEditItem(){
+ editingItemId=null;
+ document.getElementById("invFormTitle").textContent="Add an Item";
+ document.getElementById("invAddBtn").textContent="+ Add Item";
+ document.getElementById("invCancelBtn").style.display="none";
+ document.getElementById("invTitle").value="";document.getElementById("invCost").value="";document.getElementById("invList").value="";
+}
+function delItem(id){
+ var it=state.inventory.find(function(i){return i.id===id;});
+ if(!it)return;
+ if(state.sales.some(function(s){return s.itemId===id;})){alert("This item has sales in the log. Delete the sale first, or mark it Returned — the item stays in your records.");return;}
+ if(!confirm("Delete \u201c"+it.title+"\u201d from inventory?"))return;
+ state.inventory=state.inventory.filter(function(i){return i.id!==id;});
+ save();renderAll();
+}
+function onSaleItemChange(){
+ var id=parseInt(document.getElementById("saleItem").value,10);
+ var it=state.inventory.find(function(i){return i.id===id;});
+ if(!it)return;
+ document.getElementById("salePlatform").value=it.platform;
+ document.getElementById("salePrice").value=it.list;
+ updateSalePreview();
+}
+function updateSalePreview(){
+ var id=parseInt(document.getElementById("saleItem").value,10);
+ var it=state.inventory.find(function(i){return i.id===id;});
+ var body=document.getElementById("salePreviewBody");
+ var plat=document.getElementById("salePlatform").value;
+ document.getElementById("fbShipWrap").style.display=(plat==="Facebook")?"flex":"none";
+ if(!it){body.textContent="Pick an item to see the fee and profit.";return;}
+ var price=num("salePrice"),ship=num("saleShip"),label=num("saleLabel");
+ var shipped=plat==="Facebook"?document.getElementById("saleShipped").checked:true;
+ var fee=calcFee(plat,price,shipped);
+ var profit=round2(price-it.cost-fee-ship-label);
+ body.innerHTML="Item cost "+money(it.cost)+" &middot; Sale price "+money(price)+" &minus; fee "+money(fee)+" ("+esc(plat)+(plat==="Facebook"?(shipped?" — shipped":" — local pickup"):"")+") &minus; shipping "+money(ship)+" &minus; label "+money(label)+" = <b>profit "+money(profit)+"</b>";
+}
+function addSale(){
+ var id=parseInt(document.getElementById("saleItem").value,10);
+ var it=state.inventory.find(function(i){return i.id===id;});
+ if(!it){alert("Pick a listed item first.");return;}
+ var price=num("salePrice");
+ if(!price){alert("Please enter a sale price.");return;}
+ var plat=document.getElementById("salePlatform").value;
+ var ship=num("saleShip"),label=num("saleLabel");
+ var shipped=plat==="Facebook"?document.getElementById("saleShipped").checked:true;
+ var fee=calcFee(plat,price,shipped);
+ var sale={id:nextId(),itemId:it.id,item:it.title,platform:plat,price:price,cost:it.cost,ship:ship,label:label,fee:fee,profit:round2(price-it.cost-fee-ship-label),date:document.getElementById("saleDate").value||state.settings.reportMonth+"-01",returned:false,shipped:shipped};
+ state.sales.push(sale);
+ it.status="Sold";
+ document.getElementById("saleShip").value="0";document.getElementById("saleLabel").value="0";
+ save();renderAll();
+ showPage("sales");
+}
+function returnSale(id){
+ var s=state.sales.find(function(x){return x.id===id;});
+ if(!s||s.returned)return;
+ if(!confirm("Mark \u201c"+s.item+"\u201d as returned? Its profit will be reversed and the item goes back to Listed."))return;
+ s.returned=true;
+ var it=state.inventory.find(function(i){return i.id===s.itemId;});
+ if(it)it.status="Listed";
+ save();renderAll();
+}
+function delSale(id){
+ var s=state.sales.find(function(x){return x.id===id;});
+ if(!s)return;
+ if(!confirm("Delete this sale record? The item will go back to Listed if it was sold by this sale."))return;
+ if(!s.returned){var it=state.inventory.find(function(i){return i.id===s.itemId;});if(it)it.status="Listed";}
+ state.sales=state.sales.filter(function(x){return x.id!==id;});
+ save();renderAll();
+}
+function addExpense(){
+ var a=num("expAmount");
+ if(!a){alert("Please enter an amount.");return;}
+ state.expenses.push({id:nextId(),date:document.getElementById("expDate").value||state.settings.reportMonth+"-01",cat:document.getElementById("expCat").value,desc:document.getElementById("expDesc").value||"Expense",amount:a});
+ document.getElementById("expDesc").value="";document.getElementById("expAmount").value="";
+ save();renderAll();
+}
+function delExpense(id){
+ if(!confirm("Delete this expense?"))return;
+ state.expenses=state.expenses.filter(function(x){return x.id!==id;});
+ save();renderAll();
+}
+/* ---- CSV import ---- */
+function parseCsv(text){
+ var rows=[],row=[],cur="",q=false,i,ch;
+ for(i=0;i<text.length;i++){
+  ch=text[i];
+  if(q){
+   if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++;}else q=false;}
+   else cur+=ch;
+  }else if(ch==='"'){q=true;}
+  else if(ch===","){row.push(cur);cur="";}
+  else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&text[i+1]==="\n")i++;row.push(cur);cur="";if(row.length>1||row[0]!=="")rows.push(row);row=[];}
+  else cur+=ch;
+ }
+ if(cur!==""||row.length){row.push(cur);rows.push(row);}
+ return rows.filter(function(r){return r.some(function(c){return String(c).trim()!=="";});});
+}
+function loadCsvFile(ev){
+ var f=ev.target.files[0];if(!f)return;
+ document.getElementById("csvFileName").textContent=f.name;
+ var r=new FileReader();
+ r.onload=function(){
+  var rows=parseCsv(String(r.result||""));
+  if(rows.length<2){alert("That CSV has no data rows.");return;}
+  csvHeaders=rows[0];csvData=rows.slice(1);
+  var map=document.getElementById("csvMap");map.style.display="block";
+  [["csvDateCol",0],["csvAmtCol",1],["csvDescCol",2]].forEach(function(pair){
+   var sel=document.getElementById(pair[0]);sel.innerHTML="";
+   csvHeaders.forEach(function(h,idx){var o=document.createElement("option");o.value=idx;o.textContent=h;sel.appendChild(o);});
+   sel.value=Math.min(pair[1],csvHeaders.length-1);
+  });
+  var csel=document.getElementById("csvCatCol");csel.innerHTML='<option value="">— none —</option>';
+  csvHeaders.forEach(function(h,idx){var o=document.createElement("option");o.value=idx;o.textContent=h;csel.appendChild(o);});
+  document.getElementById("csvPreview").innerHTML="";document.getElementById("csvImportBtn").style.display="none";document.getElementById("csvCount").textContent="";
+ };
+ r.readAsText(f);ev.target.value="";
+}
+function parseCsvDate(s){
+ s=String(s||"").trim();
+ var m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return m[1]+"-"+m[2]+"-"+m[3];
+ m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return m[3]+"-"+("0"+m[1]).slice(-2)+"-"+("0"+m[2]).slice(-2);
+ m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2})$/);if(m)return "20"+m[3]+"-"+("0"+m[1]).slice(-2)+"-"+("0"+m[2]).slice(-2);
+ return s||state.settings.reportMonth+"-01";
+}
+function csvRowsFromMap(){
+ var di=parseInt(document.getElementById("csvDateCol").value,10);
+ var ai=parseInt(document.getElementById("csvAmtCol").value,10);
+ var si=parseInt(document.getElementById("csvDescCol").value,10);
+ var ci=document.getElementById("csvCatCol").value;
+ var out=[];
+ csvData.forEach(function(r){
+  var amt=parseFloat(String(r[ai]||"").replace(/[$,\s]/g,""));
+  if(isNaN(amt)||amt===0)return;
+  out.push({date:parseCsvDate(r[di]),cat:(ci===""?"Imported":(String(r[parseInt(ci,10)]||"").trim()||"Imported")),desc:String(r[si]||"Imported expense").trim()||"Imported expense",amount:round2(Math.abs(amt))});
+ });
+ return out;
+}
+function previewCsv(){
+ var rows=csvRowsFromMap();csvParsedRows=rows;
+ document.getElementById("csvPreview").innerHTML=rows.length?
+  '<table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th></tr></thead><tbody>'+
+  rows.slice(0,5).map(function(x){return '<tr><td>'+esc(x.date)+'</td><td>'+esc(x.cat)+'</td><td class="wrap-cell">'+esc(x.desc)+'</td><td>'+money(x.amount)+'</td></tr>';}).join("")+
+  '</tbody></table>'+(rows.length>5?'<p class="note">Showing the first 5 of '+rows.length+' rows.</p>':""):
+  "<p class='note'>No importable rows found — check the column mapping.</p>";
+ document.getElementById("csvImportBtn").style.display=rows.length?"":"none";
+ document.getElementById("csvCount").textContent=rows.length?rows.length+" expense(s) ready to import.":"";
+}
+function importCsv(){
+ if(!csvParsedRows||!csvParsedRows.length){alert("Preview the CSV first.");return;}
+ csvParsedRows.forEach(function(r){state.expenses.push({id:nextId(),date:r.date,cat:EXP_CATS.indexOf(r.cat)>=0?r.cat:"Imported",desc:r.desc,amount:r.amount});});
+ var n=csvParsedRows.length;csvParsedRows=null;
+ document.getElementById("csvMap").style.display="none";document.getElementById("csvFileName").textContent="No file chosen yet.";
+ save();renderAll();alert(n+" expense(s) imported.");
+}
+/* ---- Settings / export ---- */
+function saveSettings(){
+ state.settings.shopName=document.getElementById("setShop").value||"My Resale Shop";
+ state.settings.name=document.getElementById("setName").value||"Emma";
+ state.settings.currency=document.getElementById("setCurrency").value;
+ var m=document.getElementById("setMonth").value;
+ if(m){state.settings.reportMonth=m;state.settings.year=parseInt(m.split("-")[0],10)||state.settings.year;}
+ document.querySelectorAll("[data-fee]").forEach(function(inp){
+  var p=inp.getAttribute("data-fee"),k=inp.getAttribute("data-key");
+  var v=parseFloat(inp.value);if(!isNaN(v))state.fees[p][k]=v;
+ });
+ save();renderAll();alert("Settings saved.");
+}
+function exportData(){
+ downloadBackupJSON(state,"Reseller_Profit_Backup.json");
+}
+function settingsRows(){
+ var rows=[{setting:"shopName",value:state.settings.shopName},{setting:"name",value:state.settings.name},{setting:"currency",value:state.settings.currency},{setting:"reportMonth",value:state.settings.reportMonth},{setting:"year",value:state.settings.year}];
+ PLATFORMS.forEach(function(p){
+  var f=state.fees[p];
+  Object.keys(f).forEach(function(k){if(k!=="label"&&k!=="basis"&&k!=="note")rows.push({setting:p+" fee "+k,value:f[k]});});
+ });
+ return rows;
+}
+function sectionRows(name){
+ switch(name){
+  case "Inventory": return rowsFromObjects(state.inventory);
+  case "Sales": return rowsFromObjects(state.sales);
+  case "Expenses": return rowsFromObjects(state.expenses);
+  case "Settings": return rowsFromObjects(settingsRows());
+  default: return rowsFromObjects([]);
+ }
+}
+function xlsxSheets(){
+ return ["Inventory","Sales","Expenses","Settings"].map(function(n){return {name:n,rows:sectionRows(n)};});
+}
+function exportXLSX(){downloadXLSX(xlsxSheets(),"Reseller_Profit_Tracker.xlsx");}
+function exportCSV(){var n=document.getElementById("csvSection").value;downloadCSV(sectionRows(n),n.replace(/ /g,"_")+".csv");}
+function importData(ev){
+ var f=ev.target.files[0];if(!f)return;
+ var r=new FileReader();
+ r.onload=function(){try{var d=JSON.parse(r.result);if(!d.settings||!d.inventory||!d.sales)throw 0;state=d;if(!state.fees)state.fees=JSON.parse(JSON.stringify(DEFAULT_FEES));save();renderAll();alert("Backup imported.");}catch(e){alert("That file is not a valid Reseller Profit Tracker backup.");}};
+ r.readAsText(f);ev.target.value="";
+}
+function resetSample(){if(!confirm("Reset to the Emma's Vintage Finds, January 2027 sample data? Your current data will be replaced."))return;
+ state=JSON.parse(JSON.stringify(SAMPLE));save();renderAll();showPage("dashboard");}
+function clearAll(){if(!confirm("Clear everything and start blank? This cannot be undone (unless you exported a backup first)."))return;
+ state={settings:{shopName:"My Resale Shop",name:"",currency:"$",reportMonth:"2027-01",year:2027},fees:JSON.parse(JSON.stringify(DEFAULT_FEES)),nextId:100,inventory:[],sales:[],expenses:[]};
+ save();renderAll();showPage("dashboard");}
+/* ---- init ---- */
+(function initNav(){
+ var stored=null;try{stored=localStorage.getItem("resellerProfitApp.navOpen");}catch(e){}
+ var closed=stored!==null?stored==="0":window.innerWidth<=640;
+ if(closed)document.body.classList.add("nav-closed");
+ document.getElementById("menuBtn").innerHTML=closed?"&#9776; Menu":"&#9776; Menu &middot; Hide";
+})();
+setTheme(theme);
+renderAll();
+</script>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+</script>
+</body>
+</html>
