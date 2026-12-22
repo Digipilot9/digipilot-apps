@@ -4,8 +4,9 @@
    in the ZIP ignores it (service workers don't run on file://).
    v1: first release (Dec 21). Stale-while-revalidate: this visit is
    served instantly from cache, the next visit gets the newest file.
+   v2: negative currency fix (Dec 23) — money() now formats -$76.00.
    Bump the version (v1, v2 ...) on every deploy. */
-const CACHE = 'digipilot-reseller-profit-v1';
+const CACHE = 'digipilot-reseller-profit-v2';
 const FILES = ['./', './index.html'];
 
 self.addEventListener('install', (e) => {
