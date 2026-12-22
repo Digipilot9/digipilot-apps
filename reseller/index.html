@@ -540,7 +540,7 @@ if(!state.nextId)state.nextId=100;
 var theme=localStorage.getItem("resellerProfitApp.theme")||"sage";
 var editingItemId=null;
 var csvData=null,csvHeaders=null,csvParsedRows=null;
-function money(n){var c=(state&&state.settings?state.settings.currency:"$");return c+Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function money(n){var c=(state&&state.settings?state.settings.currency:"$");var v=Number(n||0);return (v<0?"-":"")+c+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
 function round2(n){return Math.round((Number(n)||0)*100)/100;}
 function sum(arr,fn){return arr.reduce(function(a,x){return a+(fn(x)||0);},0);}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
